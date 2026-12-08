@@ -1,0 +1,4 @@
+# Copia este archivo como .dev.vars y completa los valores (.dev.vars no se sube a Git).
+WEBHOOK_SECRET=
+RESEND_API_KEY=
+NOTIFY_TO=

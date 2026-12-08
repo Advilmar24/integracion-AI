@@ -1,0 +1,6 @@
+name = "notifier"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Los secretos (WEBHOOK_SECRET, RESEND_API_KEY, NOTIFY_TO) no van aquí:
+# en local se leen de .dev.vars y en producción se cargan con `npx wrangler secret put`.

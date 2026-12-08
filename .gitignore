@@ -1,0 +1,24 @@
+# Secretos
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / builds
+node_modules/
+dist/
+.vercel/
+.wrangler/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Configuración personal de Claude Code
+.claude/settings.local.json

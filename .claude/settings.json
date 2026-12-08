@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/docs/*.pdf)",
+      "Read(**/node_modules/**)",
+      "Read(**/.venv/**)",
+      "Read(**/dist/**)",
+      "Read(**/.wrangler/**)",
+      "Read(**/__pycache__/**)"
+    ]
+  }
+}

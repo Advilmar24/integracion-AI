@@ -1,0 +1,71 @@
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.title {
+  font-size: 3rem;
+  margin: 0 0 40px;
+}
+
+.cards {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1 1 280px;
+  max-width: 400px;
+  background: #ffffff;
+  border: 2px solid #cbd5e0;
+  border-radius: 16px;
+  padding: 32px 24px;
+}
+
+.cardTitle {
+  font-size: 1.75rem;
+  margin: 0 0 16px;
+}
+
+.status {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.checking {
+  color: #4a5568;
+}
+
+.online {
+  color: #146c2e;
+}
+
+.offline {
+  color: #b00020;
+}
+
+.retry {
+  margin-top: 40px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 12px;
+  background: #1a56db;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.retry:hover:not(:disabled) {
+  background: #1e429f;
+}
+
+.retry:disabled {
+  background: #718096;
+  cursor: not-allowed;
+}
