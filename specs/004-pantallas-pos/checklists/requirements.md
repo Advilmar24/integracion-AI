@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,8 +31,8 @@
 
 ## Notes
 
-- Queda 1 marca [NEEDS CLARIFICATION] (limitar o no la cantidad del carrito al stock mostrado), con recomendación:
-  no limitarla y dejar que el sistema responda. Resolver en clarify antes del plan.
+- Resuelta con la decisión 004-a (aprobada el 2026-12-08): el carrito no limita la cantidad al stock mostrado y el
+  sistema responde con el mensaje de stock insuficiente.
 - Se citan `references/api.md` y `references/modelo-datos.md` como fuente de contratos y cifras, no como decisión de
   implementación. P08 y P14 son pruebas de la entrega.
 - SC-005 (legible desde el fondo del salón) se verifica en el ensayo con proyector; es la medida más subjetiva.

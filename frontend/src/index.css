@@ -8,3 +8,48 @@ body {
   background: #f4f6f8;
   color: #1a202c;
 }
+
+html {
+  font-size: 20px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+input,
+select {
+  font-size: 1.1rem;
+}
+
+:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #1a56db;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #a0aec0;
+  color: #edf2f7;
+  cursor: not-allowed;
+}
+
+input,
+select {
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #a0aec0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1a202c;
+}
