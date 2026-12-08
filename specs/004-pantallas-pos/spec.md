@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Borrador (pendiente de aprobación)
+**Status**: Borrador (pendiente de aprobación). Decisiones 004-a a 004-e aprobadas el 2026-12-08 (ver plan.md)
 
 **Input**: User description: "Crear las pantallas de acceso, inventario y venta, con carrito y resumen del día, claras
 para proyectar y en español."
@@ -55,7 +55,8 @@ el stock y el resumen del día.
 1. **Given** la pantalla Vender, **When** se abre, **Then** muestra un buscador y una tarjeta por cada producto activo
    con nombre, precio, stock y botón «+».
 2. **Given** productos en pantalla, **When** se escribe parte de un nombre en el buscador, **Then** solo quedan los
-   productos que lo contienen, sin distinguir mayúsculas.
+   productos que lo contienen, sin distinguir mayúsculas ni tildes (con la misma tolerancia que la búsqueda de la
+   spec 002).
 3. **Given** el carrito, **When** se pulsa «+» en un producto o se cambia su cantidad, **Then** el carrito muestra cada
    producto con su cantidad y subtotal, y un TOTAL de referencia; una cantidad llevada a cero quita el producto.
 4. **Given** un carrito con productos, **When** se elige el método de pago (Efectivo, Tarjeta o Transferencia) y se
@@ -107,7 +108,7 @@ Inventario y en Vender.
 
 1. **Given** los datos de prueba, **When** se abre Inventario, **Then** se ve una tabla Producto · Categoría · Precio ·
    Stock · Estado, con Papas 45 g y Galletas en «Bajo» y los demás en «OK».
-2. **Given** Inventario, **When** se escribe en el buscador, **Then** la tabla se filtra por nombre.
+2. **Given** Inventario, **When** se escribe en el buscador, **Then** la tabla se filtra por nombre con las mismas reglas.
 3. **Given** el formulario «+ Nuevo producto», **When** se guarda Jugo 300 ml · Bebidas · $2.000 · stock 20 · mínimo 5,
    **Then** aparece en la tabla con estado «OK» y un mensaje de confirmación.
 4. **Given** el formulario, **When** se guarda un nombre que ya existe, un precio en cero o un stock negativo, **Then**
@@ -151,10 +152,9 @@ luego se enciende y se reintenta.
   sistema.
 - Un producto del carrito fue desactivado por otra persona: el sistema rechaza la venta, se muestra su mensaje y el
   carrito se conserva para quitar ese producto.
-- Producto con stock 0: su tarjeta lo muestra como «Agotado»
-  [NEEDS CLARIFICATION: ¿la pantalla impide agregar más unidades que el stock mostrado? Recomendación: no impedirlo y
-  dejar que el sistema decida (409), porque así se puede demostrar P05 desde la interfaz y la regla vive en un solo
-  lugar.]
+- Producto con stock 0: su tarjeta lo muestra como «Agotado». La pantalla no impide agregar más unidades que el stock
+  mostrado: el sistema decide y, si no alcanza, se muestra su mensaje y el carrito se conserva (así se demuestra P05
+  desde la interfaz).
 - El servicio gratuito está dormido: la primera carga tarda; se ve el indicador y, si se agota el tiempo, el error con
   «Reintentar».
 - Mensajes de error del sistema que no son un texto simple (por ejemplo validaciones de formulario): se muestra un
@@ -191,8 +191,9 @@ luego se enciende y se reintenta.
 - **FR-014**: Las pantallas MUST ser legibles en un proyector: letra grande y buen contraste.
 - **FR-015**: Recargar cualquier ruta en la dirección pública MUST abrir la pantalla correcta, sin error de página no
   encontrada.
-- **FR-016**: La aplicación MUST poder desarrollarse primero con respuestas simuladas que respeten los contratos de
-  `references/api.md`, y conectarse luego al sistema real sin cambiar el comportamiento.
+- **FR-016**: La aplicación MUST conectarse al sistema solo a través de las direcciones configuradas y de los
+  contratos de `references/api.md`; MAY usar respuestas simuladas con esas mismas formas si el sistema aún no
+  estuviera disponible.
 - **FR-017**: El código que llega al navegador MUST contener solo direcciones de los servicios, nunca claves.
 
 ### Key Entities
@@ -220,11 +221,16 @@ luego se enciende y se reintenta.
 
 ## Assumptions
 
-- Las specs 002 y 003 entregan los endpoints de `references/api.md`; mientras no estén publicadas, se usan respuestas
-  simuladas con las mismas formas y cifras de `references/modelo-datos.md`.
+- Las specs 002 y 003 entregan los endpoints de `references/api.md` (ya implementados en local al planear la 004), así
+  que la 004 se conecta directamente al sistema.
 - El acceso se valida con la consulta del resumen del día porque es una lectura sin efectos.
 - El resumen del día vive en la pestaña Jarvis: en esta spec solo muestra las tres tarjetas; el botón «Enviar resumen»
   lo agrega la spec 005 y el chat la spec 006.
 - El método de pago empieza en Efectivo.
 - No hay cierre de sesión explícito: basta cerrar la pestaña. No hay usuarios ni roles (alcance cerrado).
 - Solo pantallas de escritorio para la demostración; no se exige diseño para celular.
+- La clave no forma parte del código publicado: la escribe el administrador en el acceso y la aplicación la guarda solo
+  en el almacenamiento de esa pestaña, que el navegador borra al cerrarla. Esto es compatible con la regla de no tener
+  secretos en el navegador, que se refiere al código y a la configuración publicados.
+- La página de estado de los servicios de la spec 001 se conserva en una dirección aparte, sin clave y fuera de la
+  barra superior; la dirección principal abre Vender.

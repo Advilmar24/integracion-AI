@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Borrador (pendiente de aprobación)
+**Status**: Borrador (pendiente de aprobación). Decisiones 002-a a 002-g aprobadas el 2026-12-08 (ver `plan.md`).
 
 **Input**: User description: "Como administrador quiero crear, editar, buscar y desactivar productos y ver cuáles
 están en su stock mínimo o por debajo."
@@ -56,14 +56,15 @@ inválidos; cada uno responde con el código esperado.
 3. **Given** la clave correcta, **When** se crea un producto con precio 0, **Then** responde 422 y no se crea nada.
 4. **Given** la clave correcta, **When** se crea un producto con stock -1, **Then** responde 422 y no se crea nada.
 5. **Given** la clave correcta, **When** se crea un producto sin indicar el mínimo, **Then** queda con mínimo 5.
-6. **Given** «Jugo 300 ml» creado, **When** se edita su precio a 2300, **Then** responde 200 y el catálogo muestra el
-   precio 2300.
+6. **Given** «Jugo 300 ml» creado, **When** se edita enviando todos sus datos con el precio 2300, **Then** responde
+   200 y el catálogo muestra el precio 2300.
 7. **Given** dos productos existentes, **When** se edita uno y se le pone el nombre del otro, **Then** responde 409 y
    ninguno cambia.
 8. **Given** un producto existente, **When** se edita con precio 0 o stock negativo, **Then** responde 422 y el
    producto no cambia.
 9. **Given** un identificador que no existe o un producto desactivado, **When** se intenta editar, **Then** responde
    404.
+10. **Given** «Gaseosa 400 ml» existe, **When** se crea «gaseosa 400 ML», **Then** responde 409 (decisión 002-b).
 
 ---
 
@@ -101,10 +102,8 @@ mayúsculas o minúsculas.
 2. **Given** la base de prueba, **When** se busca «AGUA», **Then** devuelve «Agua 600 ml».
 3. **Given** la base de prueba, **When** se busca sin texto, **Then** devuelve los 6 productos activos.
 4. **Given** la base de prueba, **When** se busca «xyz», **Then** devuelve una lista vacía con 200.
-5. **Given** la base de prueba, **When** se busca «cafe» o «galleta», **Then** devuelve «Café 250 g» o «Galletas»
-   respectivamente [NEEDS CLARIFICATION: ¿la búsqueda debe tolerar tildes y plurales («cafe» → «Café 250 g»,
-   «gaseosas» → «Gaseosa 400 ml»)? (Recomendación: sí; ignorar tildes y mayúsculas y quitar una «s» o «es» final del
-   texto buscado. Ayuda mucho a Jarvis en la spec 006 y con 6 productos el costo es mínimo.)]
+5. **Given** la base de prueba, **When** se busca «cafe», «CAFÉ», «galleta» o «gaseosas», **Then** devuelve
+   «Café 250 g», «Café 250 g», «Galletas» y «Gaseosa 400 ml» respectivamente (decisión 002-a).
 
 ---
 
@@ -151,7 +150,8 @@ verificar las cifras de la entrega.
 - Precio, stock o mínimo que no son números enteros (por ejemplo 2500.5 o «dos mil»): 422.
 - Mínimo negativo: 422.
 - Stock en 0: es válido y el producto aparece en stock bajo.
-- Clave enviada con espacios o en otra mayúscula: se trata como incorrecta (401).
+- Clave enviada con espacios internos o en otra mayúscula: se trata como incorrecta (401). Los espacios al inicio o al
+  final los descarta el protocolo HTTP (decisión 002-g).
 - Búsqueda con caracteres especiales (por ejemplo «%» o comillas): no provoca error; devuelve lo que coincida o vacío.
 - Ruta de stock bajo frente a la ruta de un producto por identificador: consultar el stock bajo nunca se interpreta
   como un producto llamado «low-stock».
@@ -164,7 +164,8 @@ verificar las cifras de la entrega.
   es incorrecta; la ruta de salud MUST seguir sin clave.
 - **FR-002**: El sistema MUST permitir crear un producto con nombre, categoría, precio, stock y mínimo (por defecto 5),
   y devolverlo con su identificador y estado activo.
-- **FR-003**: El sistema MUST rechazar con 409 un nombre que ya use otro producto, activo o no.
+- **FR-003**: El sistema MUST rechazar con 409 un nombre que ya use otro producto, activo o no, comparando sin
+  distinguir mayúsculas ni tildes.
 - **FR-004**: El sistema MUST rechazar con 422 precio menor o igual a 0, stock o mínimo negativos, y nombre o categoría
   vacíos o más largos de lo permitido (80 y 40 caracteres).
 - **FR-005**: El sistema MUST permitir editar un producto activo con las mismas validaciones, y responder 404 si no
@@ -172,8 +173,10 @@ verificar las cifras de la entrega.
 - **FR-006**: El sistema MUST desactivar productos en lugar de borrarlos, respondiendo sin contenido; los desactivados
   MUST NOT aparecer en el catálogo, la búsqueda ni el stock bajo.
 - **FR-007**: El catálogo MUST listar solo productos activos y permitir filtrar por parte del nombre sin distinguir
-  mayúsculas ni minúsculas.
-- **FR-008**: El sistema MUST listar como stock bajo los productos activos con stock menor o igual a su mínimo.
+  mayúsculas, minúsculas ni tildes, y tolerando una «s» o «es» final en el texto buscado, ordenados por su
+  identificador.
+- **FR-008**: El sistema MUST listar como stock bajo los productos activos con stock menor o igual a su mínimo,
+  ordenados por su identificador.
 - **FR-009**: Los mensajes de error MUST estar en español.
 - **FR-010**: Existe una carga de datos de prueba que, con reinicio, deja exactamente los 6 productos de referencia.
 - **FR-011**: Los valores de dinero MUST manejarse en pesos colombianos como enteros.
@@ -203,7 +206,9 @@ verificar las cifras de la entrega.
 - La clave de administrador es una sola, compartida por los dos integrantes (demostración académica); no hay usuarios
   ni roles.
 - Un producto desactivado no se puede reactivar ni editar en esta entrega (fuera de alcance).
-- El nombre se compara tal como se escribe: «Gaseosa 400 ml» y «gaseosa 400 ml» se consideran nombres distintos.
+- El nombre se compara sin distinguir mayúsculas, tildes ni espacios repetidos: «gaseosa 400 ML» y «Gaseósa 400 ml»
+  son el mismo nombre que «Gaseosa 400 ml». Al editar, conservar el propio nombre con otras mayúsculas no es
+  conflicto (decisión 002-b).
 - La edición reemplaza todos los datos del producto (se envían completos).
 - La carga de datos de prueba también registra las 9 ventas del día, pero esa parte la define la spec 003; los stocks
   de la tabla ya tienen descontadas esas ventas.

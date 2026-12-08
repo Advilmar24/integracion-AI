@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,9 +31,8 @@
 
 ## Notes
 
-- Queda 1 marcador [NEEDS CLARIFICATION] (User Story 6, escenario 2): cómo reparte la carga de datos de prueba las
-  horas de las 9 ventas sin caer en el día anterior. Se resuelve en `/speckit.clarify` antes de planear; la
-  recomendación está en la propia spec.
+- El marcador [NEEDS CLARIFICATION] de la User Story 6, escenario 2 (horas de las 9 ventas del seed) se resolvió con
+  la decisión 003-a, aprobada el 2026-12-08 con la opción A (ver plan.md).
 - Se citan los códigos 401, 404, 409 y 422, el mensaje exacto de stock insuficiente y `references/api.md` porque son
   criterios de aceptación de la entrega (P04 a P08) y la fuente única de contratos, no decisiones de implementación.
 - Cifras verificadas contra `references/modelo-datos.md`: 9 ventas = 86400 (efectivo 48100, tarjeta 16100,

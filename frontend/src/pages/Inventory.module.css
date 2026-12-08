@@ -1,0 +1,59 @@
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.search {
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 1rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 1.1rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.table th {
+  background: #edf2f7;
+}
+
+.ok {
+  color: #146c2e;
+  font-weight: 600;
+}
+
+.low {
+  color: #b00020;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.actions button {
+  padding: 0.3rem 0.8rem;
+  font-size: 1rem;
+}
+
+.danger {
+  background: #b00020;
+}

@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,7 +31,7 @@
 
 ## Notes
 
-- Queda 1 marcador [NEEDS CLARIFICATION] (User Story 4, escenario 5): búsqueda tolerante a tildes y plurales. Se
-  resuelve en `/speckit.clarify` antes de planear; la recomendación está en la propia spec.
+- El marcador [NEEDS CLARIFICATION] de la User Story 4 (búsqueda tolerante) quedó resuelto con la decisión 002-a,
+  aprobada el 2026-12-08.
 - Se citan los códigos 401, 404, 409 y 422 y `references/api.md` porque son criterios de aceptación de la entrega
   (P01 a P03) y la fuente única de contratos, no decisiones de implementación.

@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-07
 
-**Status**: Borrador (pendiente de aprobación)
+**Status**: Borrador (pendiente de aprobación). Decisiones 003-a a 003-i aprobadas el 2026-12-08 (ver plan.md)
 
 **Input**: User description: "Como administrador quiero registrar ventas de varios productos que descuenten inventario
 y consultar el resumen del día y lo más vendido."
@@ -153,10 +153,9 @@ de referencia con la fecha de hoy en Colombia, sin volver a descontar stock ni e
 1. **Given** cualquier estado de la base, **When** se ejecuta la carga con reinicio, **Then** quedan las 9 ventas de la
    tabla de referencia con sus líneas, totales y métodos de pago, y los stocks del catálogo no se descuentan de nuevo.
 2. **Given** la carga ejecutada a las 00:05 de Colombia, **When** se consulta el resumen del día, **Then** sigue dando
-   86400 y 9 ventas (ninguna cae en el día anterior) [NEEDS CLARIFICATION: ¿cómo reparte la carga las horas de las
-   9 ventas para que ninguna quede en el día anterior ni en el futuro? (Recomendación: repartirlas a partes iguales
-   entre las 00:00 de hoy en Colombia y el momento de la carga, por ejemplo la venta i en inicio + (ahora − inicio) ×
-   i / 10, para i = 1..9; siempre quedan hoy y antes de ahora, a cualquier hora.)]
+   86400 y 9 ventas: la carga reparte las 9 ventas a partes iguales entre las 00:00 de hoy en Colombia y el momento de
+   la carga (la venta i en inicio + (ahora − inicio) × i / 10), así que ninguna queda en el día anterior ni en el
+   futuro.
 3. **Given** la carga ejecutada, **When** se revisa el correo de la tienda, **Then** no llegó ningún aviso por esas
    ventas.
 
@@ -171,8 +170,9 @@ de referencia con la fecha de hoy en Colombia, sin volver a descontar stock ni e
 - El servidor trabaja en hora universal: el resumen, los más vendidos y la lista de ventas siguen usando el día de
   Colombia.
 - El correo o Jarvis no están disponibles: la venta se registra igual (los avisos son de la spec 005).
-- Límite de más vendidos en 0, negativo o no numérico: 422.
-- Empate en unidades entre productos: el orden entre ellos no está garantizado (ninguna prueba depende de él).
+- Límite de más vendidos en 0, negativo, mayor que 50 o no numérico: 422.
+- Empate en unidades: primero el que más dinero vendió y, si sigue el empate, por nombre en orden alfabético. Un
+  producto desactivado sigue apareciendo en lo más vendido del periodo en que se vendió.
 
 ## Requirements *(mandatory)*
 
@@ -187,19 +187,24 @@ de referencia con la fecha de hoy en Colombia, sin volver a descontar stock ni e
   productos y se guardan la venta y sus líneas, o no cambia nada.
 - **FR-005**: Si algún producto no tiene stock suficiente, el sistema MUST responder 409 con el mensaje
   «Stock insuficiente: {producto} (disponible {stock})» y no cambiar nada.
-- **FR-006**: Si algún producto no existe o está desactivado, el sistema MUST responder 404 y no cambiar nada.
+- **FR-006**: Si algún producto no existe o está desactivado, el sistema MUST responder 404 con el mensaje «Producto
+  no encontrado (id {id})» del primero que falle y no cambiar nada; este rechazo se informa antes que una falta de
+  stock.
 - **FR-007**: El sistema MUST rechazar con 422 un carrito vacío, cantidades menores o iguales a 0 y métodos de pago
   distintos de efectivo, tarjeta y transferencia.
 - **FR-008**: El stock MUST NOT quedar negativo nunca, incluso con ventas simultáneas.
 - **FR-009**: La respuesta de una venta registrada MUST incluir número de venta, total, fecha y hora en Colombia y los
-  productos de la venta que quedaron con stock menor o igual a su mínimo.
+  productos de la venta que quedaron con stock menor o igual a su mínimo, ordenados por su
+  identificador.
 - **FR-010**: El resumen del día MUST devolver fecha, total, número de ventas, número de productos en stock bajo y el
   total por cada uno de los tres métodos de pago (aunque sea 0).
 - **FR-011**: «Hoy» y todo filtro por fechas MUST calcularse con el día calendario de America/Bogota (desde las 00:00
   hasta antes de las 00:00 del día siguiente), aunque el servidor use otra zona.
 - **FR-012**: El reporte de más vendidos MUST devolver nombre, unidades y dinero vendido, ordenado por unidades de
   mayor a menor, por defecto del día de hoy y con 5 productos como máximo.
-- **FR-013**: El sistema MUST listar las ventas de un periodo, por defecto hoy, con hora de Colombia.
+- **FR-013**: El sistema MUST listar las ventas de un periodo, por defecto hoy, en orden cronológico, cada una con
+  número, fecha y hora de Colombia, total, método de pago y sus líneas (producto, cantidad, precio unitario y
+  subtotal).
 - **FR-014**: La carga de datos de prueba con reinicio MUST dejar las 9 ventas de referencia con fecha de hoy en
   Colombia y horas anteriores a la carga, sin descontar stock ni enviar avisos.
 - **FR-015**: Los mensajes de error MUST estar en español y los valores de dinero en pesos enteros.
@@ -237,8 +242,9 @@ de referencia con la fecha de hoy en Colombia, sin volver a descontar stock ni e
   stock bajo para que esa spec los use.
 - Las pantallas de venta, carrito y resumen son de la spec 004.
 - No hay devoluciones, anulaciones ni edición de ventas (fuera de alcance).
-- Los filtros de fechas de la lista de ventas y de más vendidos son fechas de calendario de Colombia, ambas incluidas;
-  si no se indican, se usa hoy.
+- Los filtros de fechas de la lista de ventas y de más vendidos son fechas de calendario de Colombia en formato
+  AAAA-MM-DD, ambas incluidas; cada una que falte se toma como hoy. Una fecha mal escrita o una fecha inicial
+  posterior a la final se rechazan con 422. El límite de más vendidos va de 1 a 50.
 - La venta de demostración se paga en efectivo (como en el ejemplo de `references/api.md`); con otro método cambia el
   reparto por método de pago, no el total.
 - Las pruebas automáticas usan una base de datos separada de la de producción.
