@@ -11,6 +11,8 @@ cada uno publicado y verificable en una URL pública."
 
 **Responsables**: A y B · **Depende de**: nada
 
+**Implementación**: 🔄 16/19 tareas. Código probado en local ✅ · Despliegue (T017–T019) ⬜
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Ver que cada servicio está vivo (Priority: P1)

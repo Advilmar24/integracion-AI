@@ -24,6 +24,10 @@ La spec 007 (voz) queda **cancelada** salvo que 001 a 006 estén desplegadas el 
   Aviso: detener `wrangler dev` desde un proceso en segundo plano deja `workerd` huérfanos en el puerto 8787;
   cerrarlos por PID antes de volver a arrancarlo.
 
+- 2026-12-07: repositorio en GitHub `Advilmar24/integracion-AI` (rama `main`). Tres `arquitecto` redactaron las
+  specs 002 a 007 (`spec.md` + checklist, estado Borrador, una `[NEEDS CLARIFICATION]` cada una; listado y
+  recomendaciones en el README). README con tablero de estado y `docs/agentes.md` con el registro de agentes.
+
 ## Siguiente
 - T017 a T019: desplegar la 001 con el agente `desplegador`. Faltan las cuentas y los `login` de la persona, e
   instalar Railway CLI y Vercel CLI.
