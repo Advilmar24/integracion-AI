@@ -11,8 +11,9 @@ escribe siempre la persona**, nunca se pegan en el chat, en Git ni en este archi
 | ✔ | Qué | Cómo comprobarlo |
 |---|---|---|
 | ☐ | Rama con todo el trabajo fusionada en `main` y subida | `git status` limpio, `git log origin/main -1` |
-| ☐ | Pruebas en verde en local | `backend`: `.venv\Scripts\python.exe -m pytest -q` (270) · `agent`: `.venv\Scripts\python.exe -m pytest -q` (43) · `worker`: `npm test` (15) y `npm run check` · `frontend`: `npm run build` |
+| ☐ | Pruebas en verde en local | `backend` (Spring Boot): `mvn -q test` (208) · `contract-tests`: `pytest -q` contra el backend local · `agent`: `.venv\Scripts\python.exe -m pytest -q` (43) · `worker`: `npm test` (15) y `npm run check` · `frontend`: `npm run build` |
 | ☐ | Cuentas creadas: Railway, Vercel, Cloudflare, Resend, Google AI Studio (y Anthropic si hay saldo) | Iniciar sesión en cada web |
+| ☐ | Java 21 (Temurin) y Maven 3.9 para compilar el backend y correr el seed | `java -version` · `mvn -v` |
 | ☐ | Instalar las CLI (aún no están en este equipo) | `npm i -g @railway/cli vercel` · `cd worker; npm ci` (Wrangler va en el proyecto) |
 | ☐ | CLI con sesión: `railway login`, `npx wrangler login` (desde `worker/`), `vercel login` | `railway whoami`, `npx wrangler whoami`, `vercel whoami` |
 | ☐ | Generar los dos secretos compartidos y guardarlos en un gestor de contraseñas | `py -c "import secrets;print(secrets.token_urlsafe(32))"` dos veces → **API_KEY** y **WEBHOOK_SECRET** |
@@ -29,7 +30,7 @@ railway add --database postgres
 railway add --service backend
 railway variable set "DATABASE_URL=`${{Postgres.DATABASE_URL}}" --service backend
 railway variable set API_KEY=<API_KEY> WEBHOOK_SECRET=<WEBHOOK_SECRET> --service backend
-railway up ./backend --path-as-root --service backend
+railway up ./backend --path-as-root --service backend   # Railway construye con backend/Dockerfile (railway.json); la 1.ª vez tarda 3–5 min
 railway domain --service backend               # anotar URL_BACKEND
 curl.exe -i <URL_BACKEND>/health               # 200 {"status":"ok"}
 ```
@@ -38,8 +39,9 @@ curl.exe -i <URL_BACKEND>/health               # 200 {"status":"ok"}
 
 **Datos de demostración** (desde `backend/`; la URL pública de la base no se escribe en ningún lado):
 ```powershell
+mvn -q -DskipTests package
 $env:DATABASE_URL = Read-Host "DATABASE_PUBLIC_URL de Railway"
-.venv\Scripts\python.exe seed.py --reset
+java -jar target\pos-backend.jar --seed --reset
 Remove-Item Env:DATABASE_URL
 ```
 Verificar (P01–P03): `curl.exe -i <URL_BACKEND>/api/products` → 401; con `-H "X-API-Key: <API_KEY>"` → 6 productos;
@@ -107,10 +109,10 @@ compilar: si cambia una URL, volver a correr `vercel --prod`. `CORS_ORIGINS` sin
 | ☐ | Botón «Enviar resumen» | «Se pidió el envío del resumen. Revisa el correo (y la carpeta de spam) en unos minutos.»; llega el resumen con Papas y Galletas |
 | ☐ | Chat (P11–P13): «¿Cuánto hemos vendido hoy?», «¿Qué se está agotando?», «¿Cuántas gaseosas quedan?», «¿Cuál es el más vendido?» | Cifras correctas y «Herramienta: …» debajo |
 | ☐ | DevTools → Sources: buscar la clave en los `.js` | Sin resultados |
-| ☐ | **Miércoles 9, justo antes de presentar:** `seed.py --reset` en producción (paso 1) | Las cifras $86.400 / «Venta 10» solo valen justo después de este reset |
+| ☐ | **Miércoles 9, justo antes de presentar:** `java -jar target\pos-backend.jar --seed --reset` en producción (paso 1) | Las cifras $86.400 / «Venta 10» solo valen justo después de este reset |
 
 Si algo falla: `railway logs --service backend` / `--service agent`, `npx wrangler tail` (desde `worker/`).
-Errores típicos: 500 al listar → la base no estaba lista, `railway redeploy --service backend`; correos que no llegan →
+Errores típicos: el backend no arranca y el log dice «Falta DATABASE_URL» → revisar `DATABASE_URL=${{Postgres.DATABASE_URL}}` del servicio; 500 al listar → la base no estaba lista, `railway redeploy --service backend`; correos que no llegan →
 `WEBHOOK_SECRET` distinto entre Railway y el Worker (el Worker responde 401, se ve en los logs del backend); error de
 CORS → `CORS_ORIGINS` con barra final o sin `https://`; chat 503 → falta la clave del modelo o `LLM_MODEL` mal escrito.
 

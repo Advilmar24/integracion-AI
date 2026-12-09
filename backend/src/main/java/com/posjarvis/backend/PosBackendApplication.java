@@ -21,7 +21,7 @@ public class PosBackendApplication {
 
     public static void main(String[] args) {
         if (Arrays.asList(args).contains("--seed")) {
-            if (!Set.of(args).equals(Set.of("--seed", "--reset")) || args.length != 2) {
+            if (args.length != 2 || !new java.util.HashSet<>(Arrays.asList(args)).equals(Set.of("--seed", "--reset"))) {
                 System.out.println(USAGE);
                 System.exit(2);
             }

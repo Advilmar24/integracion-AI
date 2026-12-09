@@ -2,8 +2,7 @@
 
 **Branch**: `008-backend-springboot` | **Date**: 2026-12-08 | **Spec**: [spec.md](./spec.md)
 
-**Estado**: Borrador con la opción recomendada en cada decisión 008-a a 008-o, **pendiente de aprobación de la
-persona**. No se implementa hasta T001.
+**Estado**: Aprobado con la opción recomendada en cada decisión 008-a a 008-o (aprobada por Advilmar24 el 2026-12-08; falta la revisión de DiegoA-01 en el PR).
 
 ## Summary
 
@@ -46,7 +45,7 @@ lista; sin rutas nuevas; ningún cambio en `frontend/`, `agent/`, `worker/`.
 | VIII Español | ✅ | Mismos mensajes literales. |
 
 **Enmienda**: constitution 1.0.0 → 1.1.0 (stack del backend: Java 21 + Spring Boot; capas «controlador → servicio →
-repositorio»). Aplicada en `.specify/memory/constitution.md`, pendiente de aprobación de la pareja.
+repositorio»). Aplicada en `.specify/memory/constitution.md` (aprobada por Advilmar24 el 2026-12-08; falta la revisión de DiegoA-01 en el PR).
 
 ## Decisiones (008-a a 008-o, recomendación aplicada; pendientes de la persona)
 
@@ -66,7 +65,7 @@ repositorio»). Aplicada en `.specify/memory/constitution.md`, pendiente de apro
 | 008-l | Railway con **`Dockerfile`** multietapa (Maven + Temurin 21 → JRE 21) y `railway.json` con `builder: DOCKERFILE` y `healthcheckPath: /health`. Además se genera `mvnw`. | Determinista; no depende de cómo Railpack detecte Java. |
 | 008-m | Pruebas: `contract-tests/` (caja negra, reinicio por SQL a `pos_contract`, notificador falso en 127.0.0.1:8799) + JUnit propias (`*Test.java`, corren con `mvn test`). | La misma batería valida FastAPI y Spring. |
 | 008-n | Trabajo en paralelo dentro del mismo Maven: pista B compila en `target-b` (`-DbuildDir=target-b`) y prueba contra `pos_b_test`; nadie deja el árbol sin compilar; nadie edita archivos de la otra pista. | Evita que dos `mvn` se pisen. |
-| 008-o | Diferencias aceptadas (fuera del contrato que se consume): preflight de origen no permitido 403 (FastAPI 400); petición simple con `Origin` no permitido 403 (FastAPI la atiende sin cabecera CORS); id de ruta fuera de rango entero → 404 (FastAPI 500); sin `DATABASE_URL` no arranca (FastAPI 503). | Ningún cliente real depende de esos casos. |
+| 008-o | Diferencias aceptadas (fuera del contrato que se consume): preflight de origen no permitido 403 (FastAPI 400); petición simple con `Origin` no permitido 403 (FastAPI la atiende sin cabecera CORS); id de ruta fuera de rango entero → 404 (FastAPI 500); sin `DATABASE_URL` no arranca (FastAPI 503). Cuerpo de solo espacios con `application/json`: FastAPI «no es un JSON válido», Spring «debe ser un objeto JSON»; con `text/plain` FastAPI no lee el cuerpo (422 siempre) y Spring lo parsea (anotado en la revisión T036, 2026-12-08). | Ningún cliente real depende de esos casos. |
 
 ## Project Structure
 
@@ -169,7 +168,7 @@ segundos: `2026-12-09T09:15:00-05:00`). `date` = `uuuu-MM-dd`.
 | No es JSON válido (incluye basura al final: `{} x`) | `Datos inválidos: el cuerpo no es un JSON válido` |
 | JSON válido que no es objeto (`[]`, `null`, `5`, `"x"`) | `Datos inválidos: el cuerpo debe ser un objeto JSON` |
 
-El cuerpo se lee como bytes sin importar el `Content-Type` (FastAPI hace lo mismo con `text/plain` o sin cabecera).
+El cuerpo se lee como bytes sin importar el `Content-Type` (FastAPI no: con `text/plain` responde siempre «el cuerpo debe ser un objeto JSON»; ver 008-o).
 
 ### Reglas de campo (V-producto, V-venta)
 

@@ -14,7 +14,20 @@ public record DatabaseUrl(String jdbcUrl, String username, String password) {
         if (value.startsWith("jdbc:")) {
             return new DatabaseUrl(value, null, null);
         }
+        try {
+            return fromUri(value);
+        } catch (IllegalArgumentException e) {
+            // Sin la causa ni el valor: el mensaje original incluye la URL completa, con la contraseña.
+            throw new IllegalStateException(
+                    "DATABASE_URL no es una URL válida (los caracteres especiales de la contraseña van codificados con %XX)");
+        }
+    }
+
+    private static DatabaseUrl fromUri(String value) {
         URI uri = URI.create(value);
+        if (uri.getHost() == null) {
+            throw new IllegalStateException("DATABASE_URL sin host válido");
+        }
         String scheme = uri.getScheme();
         if (!"postgresql".equals(scheme) && !"postgres".equals(scheme)) {
             throw new IllegalStateException("DATABASE_URL debe empezar por postgresql://");

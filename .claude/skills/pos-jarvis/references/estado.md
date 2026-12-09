@@ -4,16 +4,20 @@
 [`README.md`](../../../../README.md); guía de despliegue en [`docs/despliegue.md`](../../../../docs/despliegue.md).
 
 ## Resumen
-- **Hecho:** código y pruebas locales de las specs 001 a 006. Backend 270 passed (PostgreSQL real, base `pos_test`);
-  agent 43 passed (modelo falso, sin red ni clave de IA); worker 15/15 (`npm test`) y `tsc --noEmit` limpio;
-  frontend `npm run build` y `npm run lint` sin errores. Versiones fijadas en `backend/requirements.txt` y
-  `agent/requirements.txt`.
-- **Falta:** desplegar todo (nada está desplegado), probar Jarvis con clave de IA real (P11–P13), probar el correo real
+- **Hecho:** código y pruebas locales de las specs 001 a 006 y 008. Backend **Spring Boot 4.2 / Java 21** en
+  `backend/`: `mvn test` 208 en verde (base `pos_test`); `contract-tests/` 217/217 contra Spring y 217/217 contra la
+  referencia FastAPI (`referencia/backend-fastapi/`, 270 pruebas propias en verde); agent 43 passed (modelo falso);
+  worker 15/15 (`npm test`) y `tsc --noEmit` limpio; frontend `npm run build` y `npm run lint` sin errores. Versiones
+  fijadas en `backend/pom.xml` y `agent/requirements.txt`.
+- **Falta:** aprobación de la 008 y de la constitution 1.1.0 por la persona (T001), revisión del diff de la 008
+  (T036), prueba del contenedor (T034); desplegar todo (nada está desplegado), probar Jarvis con clave de IA real (P11–P13), probar el correo real
   con Resend (P09–P10), P01–P14 en producción y la revisión formal del otro integrante (T001 de 002, 004, 005 y 006).
 - **007 (voz):** opcional; no se hará antes de la entrega.
-- **008 (backend en Spring Boot):** el enunciado real exige Spring Boot (E1). Rama `008-backend-springboot`; spec,
-  plan y tareas redactados por el `arquitecto` el 2026-12-08, **pendientes de aprobación** (T001). Constitution 1.1.0
-  propuesta. El FastAPI pasa a `referencia/backend-fastapi/`; contrato HTTP idéntico verificado por `contract-tests/`.
+- **008 (backend en Spring Boot):** el enunciado real exige Spring Boot (E1). Rama `008-backend-springboot`; código y
+  pruebas locales ✅ (T002–T033, T035), despliegue ⬜. Spec y constitution 1.1.0 siguen **sin aprobación formal**
+  (T001 sin marcar). El FastAPI está en `referencia/backend-fastapi/`; contrato HTTP idéntico verificado por
+  `contract-tests/`. Seed: `java -jar target\pos-backend.jar --seed --reset` desde `backend/` (tras
+  `mvn -q -DskipTests package`). Railway construye con `backend/Dockerfile` (`backend/railway.json`).
 
 ## Cronograma (arranque desde cero el domingo 6 de diciembre de 2026)
 | Día | Meta al cierre | Resultado |
@@ -21,6 +25,7 @@
 | Dom 6 | Repositorio, agentes, constitution y spec 001; esqueleto en local | ✅ |
 | Lun 7 | 001 desplegada; 002–004; 005 correos | Specs 002–007 redactadas; despliegue no hecho (sin cuentas) |
 | Mar 8 | 006 Jarvis; P01–P14; README; ensayos | ✅ Código 002–006 en local; ⬜ despliegue, ensayos y video |
+| Mar 8 (tarde) | 008: backend en Spring Boot con el mismo contrato | ✅ Código y pruebas locales; ⬜ despliegue |
 | Mié 9 | Desplegar si falta, seed, verificar, presentar | — |
 
 ## Hecho
@@ -52,15 +57,25 @@
   - No probado: proyector real a 5 m, respuestas reales de
     IA (falta `GOOGLE_API_KEY`), correo real (falta cuenta de Resend), `wrangler dev`.
 
+- 2026-12-08, rama `008-backend-springboot` (sin commit):
+  - `arquitecto`: spec, plan (decisiones 008-a…o) y tareas de la 008; enmienda 1.1.0 de la constitution (propuesta).
+  - `programador`: Fase 0 + pista A (productos, búsqueda, seed por jar, `Dockerfile`, `railway.json`), pista B
+    (ventas, reportes, notificador) y pista C (`contract-tests/`, 217/217 contra FastAPI). `mvn test` 205 en verde.
+  - Orquestador: movió la referencia a `referencia/backend-fastapi/`, corrió el contrato contra Spring (217/217) y la
+    prueba de punta a punta con frontend y agente sin cambios (Jarvis $86.400 / 9 → venta 10 $11.700 → $98.100 / 10;
+    las 4 herramientas leen bien de Spring); actualizó `docs/despliegue.md` y `docs/guion-presentacion.md`.
+
 ## Siguiente
-0. **Spec 008 primero** (hoy, 2026-12-08): la persona aprueba T001; ORQ hace T002; programador 1 Fase 0 → pista A;
-   programador 2 pista C (contrato contra FastAPI) → pista B; cierre T031–T036. Luego se despliega con el jar.
+0. **Cerrar la 008:** la persona aprueba T001 (spec, decisiones y constitution 1.1.0); el `arquitecto` revisa el diff
+   (T036); ORQ prueba el contenedor (T034, opcional si no hay tiempo).
 1. La persona: commit de esta rama, pull request y que el otro integrante revise (T001 de 002, 004, 005 y 006).
 2. Cuentas (Railway, Vercel, Cloudflare, Resend, Google AI Studio), CLI instaladas, `login` y los dos secretos.
-3. Desplegar **siguiendo `docs/despliegue.md`** (agente `desplegador`): backend + PostgreSQL → worker → agent →
-   frontend; anotar URL y evidencia en esa guía. Cierra 001 T017–T019 y el despliegue de 002–006.
+3. Desplegar **siguiendo `docs/despliegue.md`** (agente `desplegador`): backend Spring (Railway con
+   `backend/Dockerfile`) + PostgreSQL → worker → agent → frontend; anotar URL y evidencia en esa guía. Cierra 001
+   T017–T019, el despliegue de 002–006 y 008 T038.
 4. Con las claves reales: P09–P10 (correo) y P11–P13 (Jarvis), luego P01–P14 en producción.
-5. **Miércoles 9, antes de presentar:** `seed.py --reset` contra producción, abrir las URL de salud 10 minutos antes,
+5. **Miércoles 9, antes de presentar:** `java -jar target\pos-backend.jar --seed --reset` contra producción (paso 1
+   de `docs/despliegue.md`; guion en `docs/guion-presentacion.md`), abrir las URL de salud 10 minutos antes,
    una pregunta a Jarvis y la bandeja de correo abierta.
 
 ## Decisiones (detalle en el `plan.md` de cada spec)
@@ -97,7 +112,8 @@
   - 006-j Parámetros sin `Optional` (texto vacío = no enviar); `consultar_stock` con nombre vacío no llama al backend.
   - 006-k Chat en `JarvisChat.jsx` y `api/agent.js`; en `Jarvis.jsx` solo un `import` y una línea.
 
-- **008** (propuestas por el arquitecto el 2026-12-08, pendientes de la persona; detalle en su `plan.md`):
+- **008** (propuestas por el arquitecto el 2026-12-08 e implementadas; falta la aprobación formal T001; detalle en su
+  `plan.md`):
   - 008-a Spring Boot 4.2.0, Java 21, Maven 3.9.15; webmvc + jdbc + postgresql; sin JPA ni Bean Validation.
   - 008-b `NamedParameterJdbcTemplate` con el SQL del original (UPDATE condicional con RETURNING).
   - 008-c `git mv backend referencia/backend-fastapi`; Spring en `backend/`.
@@ -110,5 +126,5 @@
   - 008-o Diferencias aceptadas fuera del contrato consumido (CORS de origen no permitido, id fuera de rango).
 
 ## Avisos técnicos
-- PostgreSQL local: en este equipo `pos-db` usa el puerto 5433 (el 5432 lo ocupa un PostgreSQL de Windows).
+- PostgreSQL local: en este equipo `pos-db` usa el puerto 5432 (bases `pos`, `pos_test`, `pos_b_test`, `pos_contract`).
 - Verificar el plan gratuito de Railway (3 servicios) y los nombres de modelos antes de desplegar.

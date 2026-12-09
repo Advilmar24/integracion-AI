@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-08
 
-**Status**: Borrador (pendiente de aprobación de la persona). Decisiones 008-a a 008-o propuestas en [plan.md](./plan.md).
+**Status**: Aprobada (aprobada por Advilmar24 el 2026-12-08; falta la revisión de DiegoA-01 en el PR). Decisiones 008-a a 008-o propuestas en [plan.md](./plan.md).
 
 **Input**: "El enunciado del instructor exige el backend en Spring Boot con base de datos. Reescribir solo el backend
 en Spring Boot hoy, sin cambiar el frontend, el agente ni el Worker."
@@ -12,7 +12,7 @@ en Spring Boot hoy, sin cambiar el frontend, el agente ni el Worker."
 **Responsables**: A y B (dos pistas en paralelo) + C (pruebas de contrato) · **Depende de**: 002, 003 y 005 (su
 comportamiento es la referencia)
 
-**Implementación**: ⬜ Código · ⬜ Pruebas · ⬜ Despliegue
+**Implementación**: ✅ Código y pruebas locales (2026-12-08) · ⬜ Despliegue
 
 ## Contexto
 

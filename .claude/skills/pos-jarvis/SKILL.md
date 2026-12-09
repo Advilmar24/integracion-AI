@@ -11,7 +11,7 @@ Lee solo la referencia que la tarea necesita. No abras `docs/plan-maestro-v2.pdf
 |---|---|
 | Retomar / "¿qué sigue?" / cerrar una tarea / cronograma | `references/estado.md` |
 | Escribir una spec, la constitution o las pruebas P01 a P14 | `references/specs.md` |
-| Tablas, reglas de datos, datos de prueba y `seed.py` | `references/modelo-datos.md` |
+| Tablas, reglas de datos, datos de prueba y el seed (`java -jar target\pos-backend.jar --seed --reset`) | `references/modelo-datos.md` |
 | Endpoints, JSON, códigos HTTP, flujo de la venta | `references/api.md` |
 | Worker `notifier`, eventos y correo con Resend | `references/notificaciones.md` |
 | Agente Jarvis, herramientas, prompt, modelo (Claude o Gemini) | `references/agente.md` |

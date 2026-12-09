@@ -1,7 +1,6 @@
 <!--
 Sync Impact Report
-- Versión: 1.0.0 → 1.1.0 (enmienda MINOR, 2026-12-08; propuesta por el arquitecto en la spec 008, pendiente de la
-  aprobación de los dos integrantes).
+- Versión: 1.0.0 → 1.1.0 (enmienda MINOR, 2026-12-08; propuesta por el arquitecto en la spec 008; aprobada por Advilmar24 el 2026-12-08; falta la revisión de DiegoA-01 en el PR).
 - Motivo: el enunciado real del instructor exige el backend en Spring Boot (E1); el plan maestro lo había resuelto con
   FastAPI. Cambia solo la tecnología del backend; el comportamiento y los contratos no cambian.
 - Principios modificados: III (las capas del backend se nombran «controlador → servicio → repositorio»).

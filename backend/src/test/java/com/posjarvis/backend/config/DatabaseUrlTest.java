@@ -41,4 +41,26 @@ class DatabaseUrlTest {
         assertThatThrownBy(() -> DatabaseUrl.parse("mysql://a:b@h/db"))
                 .hasMessage("DATABASE_URL debe empezar por postgresql://");
     }
+
+    @Test
+    void urlMalFormadaNoMuestraLaContrasena() {
+        assertThatThrownBy(() -> DatabaseUrl.parse("postgresql://postgres:p ss#secreta@h:5432/railway"))
+                .isInstanceOf(IllegalStateException.class)
+                .hasNoCause()
+                .message().doesNotContain("secreta").contains("DATABASE_URL no es una URL válida");
+    }
+
+    @Test
+    void escapeInvalidoNoMuestraLaContrasena() {
+        assertThatThrownBy(() -> DatabaseUrl.parse("postgresql://postgres:secreta%zz@h/db"))
+                .isInstanceOf(IllegalStateException.class)
+                .hasNoCause()
+                .message().doesNotContain("secreta");
+    }
+
+    @Test
+    void hostInvalido() {
+        assertThatThrownBy(() -> DatabaseUrl.parse("postgresql://postgres:secreta@mi_host:5432/db"))
+                .hasMessage("DATABASE_URL sin host válido");
+    }
 }
