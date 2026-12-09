@@ -12,7 +12,7 @@ Cada uno presenta lo que construyó: así las preguntas técnicas caen en quien 
 
 | ✔ | Qué | Por qué |
 |---|---|---|
-| ☐ | `seed.py --reset` contra producción (paso 1 de `docs/despliegue.md`) | Las cifras $86.400 / 9 ventas son de *hoy*; con datos de ayer Jarvis dice $0 |
+| ☐ | `java -jar target\pos-backend.jar --seed --reset` contra producción (paso 1 de `docs/despliegue.md`) | Las cifras $86.400 / 9 ventas son de *hoy*; con datos de ayer Jarvis dice $0 |
 | ☐ | Abrir `<URL_BACKEND>/health` y `<URL_AGENT>/health` 10 min antes | Railway duerme los servicios; la primera petición tarda |
 | ☐ | Entrar en `<URL_WEB>` con la clave y hacer **una pregunta** a Jarvis (sin vender) | Despierta el modelo y confirma que la clave de IA funciona |
 | ☐ | Abrir la bandeja del correo de Resend en otra pestaña (y la carpeta de spam) | Mostrar los correos en vivo |
@@ -115,6 +115,6 @@ Si hay tiempo (P13): *«El modelo se cambia con una variable; con Claude en vez 
 
 ## Ensayos
 
-- [ ] Ensayo 1 completo en producción, cronometrado (al terminar: `seed.py --reset`).
-- [ ] Ensayo 2 completo sin errores (al terminar: `seed.py --reset`).
+- [ ] Ensayo 1 completo en producción, cronometrado (al terminar: el seed del paso 1).
+- [ ] Ensayo 2 completo sin errores (al terminar: el seed del paso 1).
 - [ ] Grabar el video de respaldo en uno de los ensayos.

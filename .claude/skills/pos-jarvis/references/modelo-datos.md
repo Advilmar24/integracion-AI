@@ -38,7 +38,7 @@ Relaciones: `sales` 1:N `sale_items`; `products` 1:N `sale_items`.
 - Stock bajo: producto activo con `stock <= min_stock`.
 
 ## Datos de prueba (ficticios)
-`seed.py` inserta los productos **con el stock de la tabla (ya descontado)** y registra las 9 ventas directamente, sin
+El seed (`java -jar target/pos-backend.jar --seed --reset`; antes `seed.py`) inserta los productos **con el stock de la tabla (ya descontado)** y registra las 9 ventas directamente, sin
 volver a descontar ni enviar correos.
 
 | id | Producto | Categoría | Precio | Stock | Mínimo | Estado |
@@ -69,13 +69,12 @@ Totales: **$86.400 en 9 ventas**. Efectivo 48100, tarjeta 16100, transferencia 2
 Venta de la demostración: 2 × Gaseosa (5000, stock 24→22), 1 × Papas (2200, 6→5), 3 × Chocolatina (4500, 40→37).
 Total **11700**; el día queda en **$98.100 y 10 ventas**. Deja Papas en stock bajo (evento `low_stock`).
 
-## `seed.py`
+## Seed
 ```
-python seed.py --reset   # borra, recrea y carga con la fecha de hoy
+cd backend ; java -jar target\pos-backend.jar --seed --reset   # borra, recrea y carga con la fecha de hoy
 ```
 - Las 9 ventas quedan con la fecha de hoy (Bogotá) y horas anteriores al momento de la carga.
-- **Cuidado (decisión pendiente de la spec 003):** si se ejecuta muy temprano, "horas anteriores" puede caer en el día
-  anterior y el total no daría 86400. Propuesta: repartir las ventas entre las 00:01 de hoy (Bogotá) y el momento de
-  la carga, o usar minutos anteriores en vez de horas.
+- Decisión 003-a: las 9 ventas se reparten entre las 00:00 de hoy (Bogotá) y el momento de la carga (venta `i` en
+  `inicio + (ahora - inicio) * i / 10`, truncada a segundos).
 - Ejecutarlo el mismo día de la presentación, contra producción con `DATABASE_PUBLIC_URL`.
 - Las pruebas automáticas usan una base separada de la de producción.

@@ -1,6 +1,6 @@
 ---
 name: pos-jarvis
-description: Contexto del proyecto POS con Jarvis (punto de venta con inventario, agente de IA Jarvis con LangChain, correos con Cloudflare Worker y Resend, FastAPI + PostgreSQL + React, SDD con Spec Kit, despliegue por CLI en Railway, Vercel y Cloudflare). Usar para cualquier tarea de este repo — specs, endpoints, ventas, seed, herramientas del agente, pantallas, worker, despliegue, pruebas o retomar el trabajo.
+description: Contexto del proyecto POS con Jarvis (punto de venta con inventario, agente de IA Jarvis con LangChain, correos con Cloudflare Worker y Resend, backend Spring Boot + PostgreSQL, agente FastAPI, React, SDD con Spec Kit, despliegue por CLI en Railway, Vercel y Cloudflare). Usar para cualquier tarea de este repo — specs, endpoints, ventas, seed, herramientas del agente, pantallas, worker, despliegue, pruebas o retomar el trabajo.
 ---
 
 # POS con Jarvis: índice
@@ -11,7 +11,7 @@ Lee solo la referencia que la tarea necesita. No abras `docs/plan-maestro-v2.pdf
 |---|---|
 | Retomar / "¿qué sigue?" / cerrar una tarea / cronograma | `references/estado.md` |
 | Escribir una spec, la constitution o las pruebas P01 a P14 | `references/specs.md` |
-| Tablas, reglas de datos, datos de prueba y `seed.py` | `references/modelo-datos.md` |
+| Tablas, reglas de datos, datos de prueba y el seed (`java -jar target\pos-backend.jar --seed --reset`) | `references/modelo-datos.md` |
 | Endpoints, JSON, códigos HTTP, flujo de la venta | `references/api.md` |
 | Worker `notifier`, eventos y correo con Resend | `references/notificaciones.md` |
 | Agente Jarvis, herramientas, prompt, modelo (Claude o Gemini) | `references/agente.md` |
@@ -21,7 +21,7 @@ Lee solo la referencia que la tarea necesita. No abras `docs/plan-maestro-v2.pdf
 ## Entrega (requisitos E1 a E6)
 | ID | Requisito | Cómo se cumple | Evidencia |
 |---|---|---|---|
-| E1 | Backend con base de datos y frontend | FastAPI, PostgreSQL y React | URL públicas |
+| E1 | Backend con base de datos y frontend | Spring Boot, PostgreSQL y React (spec 008) | URL públicas |
 | E2 | Despliegue total por CLI | Railway CLI, Vercel CLI y Wrangler | `docs/despliegue.md` |
 | E3 | Serverless de Cloudflare que envíe correos | Worker `notifier` + Resend | Correo recibido |
 | E4 | Agente de IA con ≥ 2 herramientas que lean datos del backend | Servicio `agent`, 4 herramientas | Chat con herramientas visibles |
@@ -30,7 +30,7 @@ Lee solo la referencia que la tarea necesita. No abras `docs/plan-maestro-v2.pdf
 
 ## Arquitectura
 ```
-frontend (React, Vercel) ──REST + X-API-Key──▶ backend (FastAPI, Railway) ──▶ PostgreSQL (Railway)
+frontend (React, Vercel) ──REST + X-API-Key──▶ backend (Spring Boot, Railway) ──▶ PostgreSQL (Railway)
         │                                             │
         └──POST /chat + X-API-Key──▶ agent (FastAPI + LangChain, Railway) ──GET herramientas──▶ backend
                                               └──▶ API del modelo (Gemini o Claude)
@@ -44,7 +44,8 @@ backend ──webhook X-Webhook-Secret──▶ notifier (Cloudflare Worker) ─
 | PostgreSQL | Persistir productos y ventas | Recibir conexiones del frontend o del agente |
 | notifier | Validar el secreto y enviar el correo | Decidir cuándo notificar |
 
-Backend en capas: router → service → repository. Plan gratuito de Railway: hasta 3 servicios (backend, agent, Postgres).
+Backend en capas: controller → service → repository (Spring Boot, `NamedParameterJdbcTemplate`). Contrato
+HTTP congelado por `contract-tests/` y por la referencia `referencia/backend-fastapi/`. Plan gratuito de Railway: hasta 3 servicios (backend, agent, Postgres).
 
 ## Requisitos
 Funcionales: RF01 clave (sin clave 401) · RF02 CRUD productos · RF03 stock bajo (stock ≤ mínimo = «Bajo») · RF04 ventas

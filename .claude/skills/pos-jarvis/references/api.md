@@ -17,7 +17,9 @@ Todo exige el encabezado `X-API-Key` (igual a la variable `API_KEY`), excepto `G
 | GET | `/api/reports/top-products?from=&to=&limit=` | Más vendidos; por defecto hoy y 5 | 003 |
 | POST | `/api/notifications/daily-summary` | Enviar el resumen por correo (202) | 005 |
 
-Ojo con el orden de rutas en FastAPI: `/api/products/low-stock` debe declararse antes de `/api/products/{id}`.
+Backend en Spring Boot desde la spec 008, con este contrato **sin cambios**. Inventario completo (validaciones, textos
+de cada 422, orden de errores, CORS, 404/405): `specs/008-backend-springboot/plan.md`; lo verifica `contract-tests/`.
+`PUT`/`DELETE /api/products/low-stock` responden 422 «Datos inválidos: id debe ser un número entero».
 
 ## Ejemplos
 ```
@@ -58,10 +60,10 @@ stock < 0, carrito vacío, cantidad ≤ 0, método de pago no válido).
 4. Toma el precio de la base, calcula subtotales y total, guarda `sales` y `sale_items`, y confirma.
 5. Responde 201 con total y productos que quedaron en stock bajo.
 6. El frontend vacía el carrito y refresca el stock. Con 409 el carrito se conserva.
-7. En segundo plano (`BackgroundTasks`, después del commit): avisa al notifier con el evento `sale` y, si hay productos
+7. En segundo plano (hilo aparte, después del commit): avisa al notifier con el evento `sale` y, si hay productos
    en stock bajo, `low_stock`. Si falla, solo se registra en el log.
 
 ## Seguridad
-- Comparar la clave con `secrets.compare_digest`.
+- Comparar la clave en tiempo constante (`MessageDigest.isEqual`; en la referencia, `secrets.compare_digest`).
 - CORS: `CORS_ORIGINS` separado por comas; por defecto `http://localhost:5173`. Permitir el encabezado `X-API-Key`.
-- Consultas parametrizadas con SQLAlchemy (nunca concatenar texto en SQL).
+- Consultas parametrizadas con `NamedParameterJdbcTemplate` (nunca concatenar texto en SQL).

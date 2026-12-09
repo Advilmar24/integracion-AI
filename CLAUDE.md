@@ -7,7 +7,8 @@ Trabajo del SENA en parejas. **Entrega única: miércoles 9 de diciembre de 2026
 @AGENTS.md
 
 ## Stack
-- `backend/`: Python 3.12, FastAPI, SQLAlchemy 2, psycopg 3, PostgreSQL. Puerto local 8000. Railway.
+- `backend/`: Java 21, Spring Boot 4.2 (Web MVC + JdbcTemplate), PostgreSQL, Maven. Puerto local 8000. Railway
+  (Dockerfile). Spec 008; el FastAPI anterior queda como referencia del contrato en `referencia/backend-fastapi/`.
 - `agent/`: Python 3.12, FastAPI + LangChain (`create_agent`), 4 herramientas de solo lectura. Puerto 8001. Railway.
 - `frontend/`: React + Vite + React Router + CSS Modules, `fetch`. Puerto 5173. Vercel.
 - `worker/`: Cloudflare Worker en TypeScript (`notifier`) que envía correos con Resend. Wrangler.
@@ -21,8 +22,8 @@ Trabajo del SENA en parejas. **Entrega única: miércoles 9 de diciembre de 2026
    producto se suman antes de validar.
 3. **El agente solo lee** y solo a través de la API del backend (nunca a la base). Pregunta de 1 a 300 caracteres,
    `recursion_limit` 10.
-4. **Un fallo del correo o de la IA no impide vender.** El aviso al Worker va en `BackgroundTasks` con 5 s de espera,
-   después de confirmar la venta.
+4. **Un fallo del correo o de la IA no impide vender.** El aviso al Worker va en segundo plano (hilo aparte) con 5 s
+   de espera, después de confirmar la venta.
 5. **"Hoy" es America/Bogota**, aunque el servidor use UTC.
 6. **Secretos fuera del repositorio y del navegador.** Nada en `VITE_*` salvo URL; `.env` en `.gitignore`; cada carpeta
    desplegable tiene su `.env.example` sin valores reales.

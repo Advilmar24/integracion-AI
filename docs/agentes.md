@@ -52,7 +52,14 @@ la spec o el plan, lo preguntan en vez de inventarlo.
 | 2026-12-08 | `programador` (Sonnet) | Spec 004, T016: «Desactivar» comprobado por API | ✅ |
 | 2026-12-08 | `arquitecto` (Opus) | Revisión del diff de 005 y 006 (transacciones, zona horaria, CORS, secretos, contratos) | ✅ Sin bloqueantes; correcciones aplicadas (versiones del agente, guía de despliegue) |
 | 2026-12-08 | Hilo principal (orquestador) | Prueba en navegador de 004–006 (1280×720), `test/handler.test.ts` del Worker (405/401/400/202/502), corrección de `JarvisChat.jsx` y guía [`despliegue.md`](despliegue.md) | ✅ Backend 270, agente 43, Worker 15/15, frontend `build` y `lint` limpios |
-| — | `desplegador` | Despliegue de 001 a 006 por CLI siguiendo [`despliegue.md`](despliegue.md) | ⬜ Pendiente (faltan cuentas y `login`) |
+| 2026-12-08 | `arquitecto` (Opus) | Spec 008 (backend en Spring Boot): `spec.md`, `plan.md` con decisiones 008-a–o y el inventario del contrato HTTP, `tasks.md` en tres pistas; enmienda 1.1.0 de la constitution | ✅ 38 tareas; enmienda pendiente de aprobación |
+| 2026-12-08 | `programador` (Sonnet) | Spec 008, Fase 0 + pista A: proyecto Spring Boot 4.2 / Java 21, configuración, reloj de Bogotá, errores, clave y CORS; productos, búsqueda, seed por jar, `Dockerfile` y `railway.json` | ✅ `mvn test` verde; `docker build` OK |
+| 2026-12-08 | `programador` (Sonnet) | Spec 008, pista B: ventas en una transacción, listado, reportes, notificador después del commit y resumen diario | ✅ `mvn test` 205 en verde |
+| 2026-12-08 | `programador` (Sonnet) | Spec 008, pista C: batería de contrato de caja negra `contract-tests/` contra la referencia FastAPI | ✅ 217/217, 0 omitidas |
+| 2026-12-08 | Hilo principal (orquestador) | Spec 008: mover el FastAPI a `referencia/backend-fastapi/`, contrato contra Spring, prueba de punta a punta con frontend y agente sin cambios, [`despliegue.md`](despliegue.md) y [`guion-presentacion.md`](guion-presentacion.md) | ✅ 217/217 contra Spring; $86.400 / 9 → venta 10 $11.700 → $98.100 / 10; 4 herramientas de Jarvis OK |
+| 2026-12-08 | `arquitecto` (Opus) | Spec 008, T035: README, agentes, `estado.md`, `PROGRESS.md` y este registro | ✅ |
+| — | `arquitecto` | Spec 008, T036: revisión del diff de Spring Boot | ⬜ Pendiente |
+| — | `desplegador` | Despliegue de 001 a 006 y 008 por CLI siguiendo [`despliegue.md`](despliegue.md) | ⬜ Pendiente (faltan cuentas y `login`) |
 | — | `arquitecto` | Spec 001, T019 y cierre de 002–006: revisión final en producción | ⬜ Pendiente |
 
 Nota: los tres `programador` del 2026-12-06 se lanzaron con las instrucciones de `programador.md` antes de que Claude

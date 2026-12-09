@@ -98,7 +98,7 @@ specify: «Permitir hacer la pregunta a Jarvis por voz y escuchar la respuesta, 
 | P13 | Cambiar de modelo | Mismas cifras | 006 |
 | P14 | Recargar una página en Vercel | No da error | 004 |
 
-Antes de cada caso con cifras exactas: `python seed.py --reset`. Las pruebas automáticas usan una base separada.
+Antes de cada caso con cifras exactas: `java -jar target\pos-backend.jar --seed --reset` (desde `backend/`). Las pruebas automáticas usan una base separada.
 
 Terminado = E1 a E6 demostrables en las URL públicas, P01 a P14 aprobadas, dos ensayos completos sin errores, README,
 `docs/despliegue.md` y `specs/` al día.

@@ -25,8 +25,10 @@ tarea a la vez (pueden ir dos en paralelo si tocan carpetas distintas, por ejemp
 
 ## Comandos (PowerShell)
 - Base local: `docker run --name pos-db -e POSTGRES_PASSWORD=pos -e POSTGRES_DB=pos -p 5432:5432 -d postgres`
-- Backend: `cd backend ; .venv\Scripts\Activate.ps1 ; uvicorn app.main:app --reload --port 8000` · Pruebas: `pytest`
-- Datos: `cd backend ; python seed.py --reset`
+- Backend (Spring Boot, lee `backend/.env`): `cd backend ; mvn -q -DskipTests package ; java -jar target\pos-backend.jar`
+  (puerto 8000) · Pruebas: `mvn -q test` (base `pos_test`)
+- Datos: `cd backend ; java -jar target\pos-backend.jar --seed --reset`
+- Contrato HTTP (caja negra, spec 008): `contract-tests/README.md`; referencia FastAPI en `referencia/backend-fastapi/`
 - Agente: `cd agent ; .venv\Scripts\Activate.ps1 ; uvicorn app.main:app --reload --port 8001` · Pruebas: `pytest`
 - Worker: `cd worker ; npx wrangler dev` (secretos locales en `.dev.vars`)
 - Frontend: `cd frontend ; npm run dev` (http://localhost:5173)

@@ -1,6 +1,6 @@
 # Notificaciones con Cloudflare (Worker `notifier` + Resend)
 
-El backend envía el evento al Worker con `BackgroundTasks` y timeout de 5 s. Si `NOTIFIER_URL` está vacía, solo
+El backend envía el evento al Worker en segundo plano (hilo aparte, después del commit) y timeout de 5 s. Si `NOTIFIER_URL` está vacía, solo
 registra el evento en el log (útil en local y en pruebas).
 
 ## Eventos
