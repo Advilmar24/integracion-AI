@@ -195,7 +195,7 @@ US4-2 y RF03 en pantalla; crear y editar se demuestran por la API de la 002. Dej
     `reload()` y `Producto «{name}» creado` / `guardado`.
   - Verificación: filas 17–20.
 
-- [ ] T016 [US4] (B) ✂ Desactivar producto en `frontend/src/pages/Inventory.jsx`
+- [x] T016 [US4] (B) ✂ Desactivar producto en `frontend/src/pages/Inventory.jsx`
   - Requiere: T014.
   - Reglas: `window.confirm('¿Desactivar «{name}»? Dejará de aparecer en Inventario y en Vender.')`; si acepta,
     `deactivateProduct(id)`, `reload()` y `Producto «{name}» desactivado`; error → mensaje arriba de la tabla.
@@ -210,7 +210,10 @@ esta fase lo comprueba de punta a punta y corrige lo que falte.
 
 **Independent Test**: filas 22–23, 27–28.
 
-- [ ] T017 [US5] (B) Revisión de estados y proyector en todas las pantallas
+- [x] T017 [US5] (B) Revisión de estados y proyector en todas las pantallas — pendiente: proyector real a 5 m (fila 28)
+  - Hecho 2026-12-08 en navegador a 1280×720: con el backend apagado Inventario, Vender y Jarvis muestran «No se pudo
+    conectar…» + «Reintentar» y al encenderlo «Reintentar» recupera (filas 22–23); dinero como `$11.700` (fila 27);
+    confirmación tras la venta y tras enviar el resumen.
   - Requiere: T011–T013 (y T014–T016 si se hicieron).
   - Revisar: cada pantalla con datos muestra «Cargando...», vacío con texto que explica qué hacer, `ErrorBox` con
     «Reintentar» que vuelve a pedir, y confirmación tras cada acción; todo dinero con `formatCOP`; sin textos en inglés
@@ -223,6 +226,10 @@ esta fase lo comprueba de punta a punta y corrige lo que falte.
 ## Phase 8: Polish, despliegue y verificación en producción
 
 - [ ] T018 (B) Validación local completa
+  - Avance 2026-12-08: `npm run build` y `npm run lint` sin errores. Filas comprobadas en navegador (1280×720): 4, 5,
+    6, 10, 12–15, 22–23, 27. Fila 21 solo por API (`DELETE`), no por clic. Pendiente: fila 21 por clic, fila 24
+    (borrar `pos_api_key` en DevTools), fila 28 a 5 m y fila 29 (clave fuera de `dist/`), y la revisión de
+    `git diff`/`git grep` de abajo.
   - Comandos: `npm run build` y `npm run lint` sin errores; lista de comprobación filas 1–30 **en orden** contra el
     backend local recién cargado; fila 29 (la clave no aparece en `dist/`).
   - Revisar: `git diff --stat` solo toca `frontend/src/` (y `specs/`); `package.json` y `package-lock.json` sin

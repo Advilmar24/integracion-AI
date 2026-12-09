@@ -11,7 +11,7 @@ opción de escribir."
 
 **Responsables**: B · **Depende de**: 006 desplegada
 
-**Implementación**: ⬜ No iniciada
+**Implementación**: ⬜ No iniciada. Opcional: no se hará antes de la entrega (2026-12-09).
 
 Solo se implementa si las specs 001 a 006 están desplegadas al cierre del lunes 7 de diciembre; si no, queda cancelada.
 

@@ -4,14 +4,14 @@
 
 **Created**: 2026-12-07
 
-**Status**: Borrador (pendiente de aprobación). Decisiones 004-a a 004-e aprobadas el 2026-12-08 (ver plan.md)
+**Status**: Aprobada. Decisiones 004-a a 004-e aprobadas por la persona el 2026-12-08 (ver plan.md); código fusionado en `main` (PR #1). Falta la aprobación formal del otro integrante (T001).
 
 **Input**: User description: "Crear las pantallas de acceso, inventario y venta, con carrito y resumen del día, claras
 para proyectar y en español."
 
 **Responsables**: B · **Depende de**: 002 y 003
 
-**Implementación**: ⬜ No iniciada
+**Implementación**: ✅ Código y pruebas locales (2026-12-08) · ⬜ Despliegue
 
 ## User Scenarios & Testing *(mandatory)*
 

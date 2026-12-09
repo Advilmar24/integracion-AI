@@ -13,9 +13,10 @@ resultado → modelo redacta → `{answer, tools_used}` → frontend lo muestra.
 | `productos_mas_vendidos(desde, hasta, limite)` | `/api/reports/top-products` | ¿Cuál es el más vendido? |
 
 - La descripción de `consultar_stock` pide el nombre en singular (gaseosa, no gaseosas), con tildes.
-- **Decisión pendiente de la spec 002/006:** para no depender del modelo, el backend puede hacer la búsqueda tolerante
-  (sin tildes y quitando la "s" final). Recomendado.
-- Fechas en formato AAAA-MM-DD.
+- Búsqueda tolerante en el backend (sin mayúsculas, tildes ni «s»/«es» final): decisión 002-a; 006-a resuelta por
+  002-a, 2026-12-08.
+- Fechas en formato AAAA-MM-DD. Firmas exactas, docstrings y manejo de errores: `specs/006-agente-jarvis/plan.md`
+  (006-d: 200 → JSON tal cual; 422 → `{"error": detail}` al modelo; otro código o red → 503).
 
 ## Instrucciones del sistema
 ```
@@ -24,8 +25,11 @@ Responde en español, en máximo dos frases.
 Para cualquier cifra usa una herramienta; nunca inventes datos.
 Si no hay datos o la pregunta no es del negocio, dilo claramente.
 Valores en pesos colombianos. Fecha de hoy: {fecha}.
+Solo puedes consultar: no registras ventas ni modificas productos.
+Escribe los valores con punto de miles, por ejemplo $86.400.
 ```
-`{fecha}` con la fecha de Bogotá.
+`{fecha}` con la fecha de Bogotá, calculada en cada petición: `martes 2026-12-08` (006-h). Las dos últimas líneas se
+agregaron en la 006 (006-i).
 
 ## Código de referencia (`agent/app/`: `main.py`, `agent.py`, `tools.py`, `prompt.py`)
 ```python
@@ -43,7 +47,10 @@ async def ask(question: str) -> dict:
     return {"answer": result["messages"][-1].text,
             "tools_used": [m.name for m in result["messages"] if m.type == "tool"]}
 ```
-Verificar contra la documentación actual de LangChain (`create_agent`, `.text`) antes de implementar.
+Verificado el 2026-12-08 con langchain 1.5.2 / langchain-core 1.9.2: `create_agent(model, tools, *, system_prompt=...)`
+acepta `"proveedor:modelo"`; `.text` es propiedad. Con `google_genai:` sin clave falla **al crear** el agente, por eso
+se crea dentro de cada petición y dentro del `try` (todo error → 503). `tools_used` sin repetidos, en orden de uso.
+Tiempo total 25 s (`asyncio.wait_for`), 10 s por llamada al backend.
 
 ## Contrato del servicio
 ```
@@ -51,6 +58,9 @@ POST /chat        X-API-Key: <clave>
 { "question": "¿cuánto hemos vendido hoy?" }        # 1 a 300 caracteres
 200 → { "answer": "Hoy llevas $86.400 en 9 ventas.", "tools_used": ["ventas_del_dia"] }
 401 clave · 422 pregunta inválida · 503 modelo o backend no disponible
+401 → {"detail": "Falta la clave o es incorrecta"}
+422 → {"detail": "Pregunta inválida: escribe entre 1 y 300 caracteres"}
+503 → {"detail": "Jarvis no está disponible por ahora. Puedes seguir vendiendo con normalidad."}
 GET /health → { "status": "ok" }
 ```
 Cada pregunta es independiente (sin memoria). La redacción puede variar.

@@ -1,7 +1,9 @@
 import { getSummaryToday } from '../api/client'
 import { ErrorBox, Loading } from '../components/StatusMessage'
 import { formatCOP } from '../format'
+import SendSummaryButton from '../components/SendSummaryButton'
 import { useApi } from '../hooks/useApi'
+import JarvisChat from '../components/JarvisChat'
 import styles from './Jarvis.module.css'
 
 function StatCard({ title, value }) {
@@ -29,8 +31,8 @@ export default function Jarvis() {
           <StatCard title="Productos bajos" value={data.low_stock_count} />
         </div>
       )}
-      {/* Spec 005: botón «Enviar resumen» aquí */}
-      {/* Spec 006: chat con Jarvis aquí */}
+      <SendSummaryButton />
+      <JarvisChat />
     </div>
   )
 }

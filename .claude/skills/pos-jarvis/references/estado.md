@@ -1,74 +1,95 @@
 # Estado del proyecto
 
-## Cronograma comprimido (se arrancó desde cero el domingo 6 de diciembre de 2026)
-| Día | Meta al cierre | Si no se cumple |
-|---|---|---|
-| Dom 6 | Repositorio, agentes, constitution y spec 001; esqueleto funcionando en local; cuentas creadas | Lunes temprano: solo despliegue 001 |
-| Lun 7 | 001 desplegada; 002 + 003 (backend) y 004 (frontend) en producción; 005 correos | Correos pasan al martes en la mañana |
-| Mar 8 | 006 Jarvis desplegado; P01 a P14; README; dos ensayos; video de respaldo | 007 (voz) cancelada; simplificar diseño |
-| Mié 9 | Seed, verificar, presentar | — |
+Última actualización: **martes 8 de diciembre de 2026**. Entrega: **miércoles 9**. Tablero de specs en el
+[`README.md`](../../../../README.md); guía de despliegue en [`docs/despliegue.md`](../../../../docs/despliegue.md).
 
-La spec 007 (voz) queda **cancelada** salvo que 001 a 006 estén desplegadas el lunes en la noche.
+## Resumen
+- **Hecho:** código y pruebas locales de las specs 001 a 006. Backend 270 passed (PostgreSQL real, base `pos_test`);
+  agent 43 passed (modelo falso, sin red ni clave de IA); worker 15/15 (`npm test`) y `tsc --noEmit` limpio;
+  frontend `npm run build` y `npm run lint` sin errores. Versiones fijadas en `backend/requirements.txt` y
+  `agent/requirements.txt`.
+- **Falta:** desplegar todo (nada está desplegado), probar Jarvis con clave de IA real (P11–P13), probar el correo real
+  con Resend (P09–P10), P01–P14 en producción y la revisión formal del otro integrante (T001 de 002, 004, 005 y 006).
+- **007 (voz):** opcional; no se hará antes de la entrega.
+
+## Cronograma (arranque desde cero el domingo 6 de diciembre de 2026)
+| Día | Meta al cierre | Resultado |
+|---|---|---|
+| Dom 6 | Repositorio, agentes, constitution y spec 001; esqueleto en local | ✅ |
+| Lun 7 | 001 desplegada; 002–004; 005 correos | Specs 002–007 redactadas; despliegue no hecho (sin cuentas) |
+| Mar 8 | 006 Jarvis; P01–P14; README; ensayos | ✅ Código 002–006 en local; ⬜ despliegue, ensayos y video |
+| Mié 9 | Desplegar si falta, seed, verificar, presentar | — |
 
 ## Hecho
-- 2026-12-06: equipo de agentes (`.claude/agents/`), skill `pos-jarvis`, `CLAUDE.md` y `AGENTS.md`.
-
-- 2026-12-06: uv 0.13 y Spec Kit 1.4.9 instalados (Spec Kit corre como módulo de Python 3.12 porque Windows bloquea
-  `specify.exe`; uv está en `%APPDATA%\Python\Python312\Scripts`, fuera del PATH). `specify init` hecho; constitution
-  1.0.0; spec 001 con spec, checklist, plan y tasks en `specs/001-esqueleto-despliegue/` (Draft, falta aprobación).
-
-- 2026-12-06: spec 001 aprobada; T001 a T016 hechas y probadas en local (pos-db en Docker con PostgreSQL 17, backend
-  y agent `/health`, CORS solo para 5173, worker 405/401/400/202, web «En línea» en los dos servicios).
-  Versiones: fastapi 0.165.2, uvicorn 0.55.0, sqlalchemy 2.1.10, psycopg 3.3.9, httpx 0.29.0, react 19.3.1,
-  vite 8.4.1, react-router-dom 7.18.7, wrangler 4.171.0, typescript 7.0.2.
-  Aviso: detener `wrangler dev` desde un proceso en segundo plano deja `workerd` huérfanos en el puerto 8787;
-  cerrarlos por PID antes de volver a arrancarlo.
-
-- 2026-12-07: repositorio en GitHub `Advilmar24/integracion-AI` (rama `main`). Tres `arquitecto` redactaron las
-  specs 002 a 007 (`spec.md` + checklist, estado Borrador, una `[NEEDS CLARIFICATION]` cada una; listado y
-  recomendaciones en el README). README con tablero de estado y `docs/agentes.md` con el registro de agentes.
+- 2026-12-06: equipo de agentes (`.claude/agents/`), skill `pos-jarvis`, `CLAUDE.md` y `AGENTS.md`. uv 0.13 y Spec
+  Kit 1.4.9 (corre como módulo de Python 3.12 porque Windows bloquea `specify.exe`; uv en
+  `%APPDATA%\Python\Python312\Scripts`, fuera del PATH). Constitution 1.0.0.
+- 2026-12-06: spec 001 aprobada; T001–T016 hechas y probadas en local (pos-db con PostgreSQL 17, `/health` del
+  backend y del agent, CORS solo para 5173, worker 405/401/400/202, web «En línea»).
+  Aviso: detener `wrangler dev` desde un proceso en segundo plano deja `workerd` huérfanos en el puerto 8787.
+- 2026-12-07: repositorio `Advilmar24/integracion-AI`; el `arquitecto` redactó las specs 002 a 007.
+- 2026-12-08, Diego (DiegoA-01, PR #1 fusionado): plan, tareas e implementación de 002, 003 y 004 (backend de
+  productos, ventas y reportes con pruebas; pantallas Acceso, Inventario, Vender y Jarvis).
+- 2026-12-08, rama `005-006-correos-jarvis` (sin commit; lo hace la persona):
+  - `arquitecto`: plan y tareas de 005 y 006 (API de `create_agent` verificada instalando langchain 1.5.2); revisión
+    del diff sin bloqueantes (correcciones aplicadas: versiones del agente y guía de despliegue).
+  - `programador`: 005 Worker (`mail.ts`, `index.ts`, pruebas), 005 backend (`notifier.py`,
+    `POST /api/notifications/daily-summary`, eventos tras la venta, 28 pruebas) y `SendSummaryButton`; 006 agent
+    (`tools.py`, `prompt.py`, `agent.py`, `POST /chat`, 43 pruebas), `JarvisChat.jsx` y `api/agent.js`; 004 T016
+    verificada por API.
+  - Orquestador: `worker/test/handler.test.ts` (405/401/400/202/502, llamando al manejador porque Windows bloquea
+    `workerd.exe`), guía `docs/despliegue.md` y prueba en navegador a 1280×720: acceso con clave; $86.400 / 9 / 2;
+    «Enviar resumen» → «Se pidió el envío del resumen…»; 10 Galletas → «Stock insuficiente: Galletas (disponible 5)»
+    con carrito intacto; venta demo → «Venta 10 registrada», $11.700, «Quedaron en stock bajo: Papas 45 g (5)», stock
+    22/5/37; $98.100 / 10; Inventario Papas y Galletas «Bajo»; backend apagado → «No se pudo conectar…» +
+    «Reintentar» que recupera; F5 mantiene la sesión; chat sin clave de IA → «Jarvis no está disponible por ahora…»
+    con «Reintentar» (se corrigió en `JarvisChat.jsx` que la pregunta no se veía junto al error).
+  - No probado: proyector real a 5 m, borrar `pos_api_key` en DevTools, «Desactivar» por clic, respuestas reales de
+    IA (falta `GOOGLE_API_KEY`), correo real (falta cuenta de Resend), `wrangler dev`.
 
 ## Siguiente
-- T017 a T019: desplegar la 001 con el agente `desplegador`. Faltan las cuentas y los `login` de la persona, e
-  instalar Railway CLI y Vercel CLI.
-- La persona: crear cuentas en Railway, Vercel, Cloudflare, Resend y Google AI Studio, y hacer los `login` de cada CLI.
+1. La persona: commit de esta rama, pull request y que el otro integrante revise (T001 de 002, 004, 005 y 006).
+2. Cuentas (Railway, Vercel, Cloudflare, Resend, Google AI Studio), CLI instaladas, `login` y los dos secretos.
+3. Desplegar **siguiendo `docs/despliegue.md`** (agente `desplegador`): backend + PostgreSQL → worker → agent →
+   frontend; anotar URL y evidencia en esa guía. Cierra 001 T017–T019 y el despliegue de 002–006.
+4. Con las claves reales: P09–P10 (correo) y P11–P13 (Jarvis), luego P01–P14 en producción.
+5. **Miércoles 9, antes de presentar:** `seed.py --reset` contra producción, abrir las URL de salud 10 minutos antes,
+   una pregunta a Jarvis y la bandeja de correo abierta.
 
-## Decisiones
-- Spec 002: decisiones 002-a a 002-g **aprobadas por la persona el 2026-12-08** con la opción recomendada (detalle en
-  `specs/002-productos-inventario/plan.md`, «Decisiones»; cambios ya aplicados en `spec.md`). Falta que el otro
-  integrante apruebe la spec 002. Código T003–T025 hecho en local el 2026-12-08 (113 pruebas pasan; `pos-db` en
-  el puerto 5433 en este equipo); falta commit, despliegue y T030–T032. Resumen:
-  - 002-a Búsqueda tolerante: ignorar mayúsculas, tildes y una «s»/«es» final, filtrando en Python. **Recomendada: sí**
-    (resuelve el `[NEEDS CLARIFICATION]` de la 002 y FR-011 de la 006).
-  - 002-b Nombre repetido: comparar sin mayúsculas ni tildes contra activos e inactivos (409). **Recomendada**; exige
-    cambiar el supuesto «se compara tal como se escribe» y FR-003.
-  - 002-c Orden de listas: catálogo y stock bajo por `id` (Papas antes que Galletas), objeto completo. **Recomendada.**
-  - 002-d `PUT` completo (los cinco campos obligatorios). **Recomendada.**
-  - 002-e 422 como `{"detail": "Datos inválidos: ..."}` en español (manejador propio). **Recomendada.**
-  - 002-f Pruebas con base `pos_test` en `pos-db` (`TEST_DATABASE_URL`, protegida); respaldo: `pos_test` en Railway.
-    **Recomendada.**
-  - 002-g Caso límite «clave con espacios»: solo espacios internos (los extremos los quita HTTP). Ajuste de redacción.
-- Spec 003: decisiones 003-a a 003-i **aprobadas por la persona el 2026-12-08** con la opción A (detalle en
-  `specs/003-ventas/plan.md`, «Decisiones abiertas»; cambios ya aplicados en `spec.md`). Código T003–T024 hecho en local
-  el 2026-12-08 (242 pruebas; cifras 86.400/9 y 98.100/10 comprobadas contra la API). Resumen:
-  - 003-a Horas de las 9 ventas del seed: repartirlas entre las 00:00 de hoy (Bogotá) y el momento de la carga (venta i
-    en inicio + (ahora − inicio) × i / 10). **Recomendada** (resuelve el `[NEEDS CLARIFICATION]` de la 003).
-  - 003-b `GET /api/sales`: cada venta con sus líneas (`product_name`, cantidad, precio, subtotal), en orden
-    cronológico. **Recomendada**; cambia FR-013.
-  - 003-c `from`/`to` días de Colombia `AAAA-MM-DD`, ambos incluidos, cada uno por defecto hoy; fecha mala o rango
-    invertido → 422; `limit` 1 a 50 (5). **Recomendada**; cambia un supuesto y un caso límite.
-  - 003-d Más vendidos: unidades, luego dinero, luego nombre; incluye desactivados con ventas. **Recomendada**; cambia
-    el caso límite del empate.
-  - 003-e 404 de la venta: `Producto no encontrado (id N)` del menor id, antes que el 409; total > 2.147.483.647 → 422.
-    **Recomendada**; cambia FR-006.
-  - 003-f `created_at` como `2026-12-09T09:15:00-05:00` en la 201 y en el listado. **Recomendada.**
-  - 003-g `low_stock` de la 201: solo productos de la venta, `{id, name, stock, min_stock}`, por id. **Recomendada.**
-  - 003-h Conftest: la 003 cambia el truncado a `TRUNCATE sale_items, sales, products RESTART IDENTITY CASCADE` (la
-    002 no se toca). **Recomendada.**
-  - 003-i Punto de extensión de la 005: solo un comentario en `post_sale`, después del `commit`; forma propuesta de los
-    eventos `sale` y `low_stock`. **Recomendada.**
-- Spec 004: plan y 24 tareas del arquitecto; decisiones 004-a a 004-e **aprobadas por la persona el 2026-12-08** (clave
-  en `sessionStorage`, buscador en el navegador, `/estado` conserva la página de la 001, sin simulaciones). Pantallas
-  hechas en local y revisadas en navegador (T004–T015); faltan T016–T018 y despliegue.
-- PostgreSQL local: contenedor `pos-db` aparte (liviano) o apagar Ferrexia mientras se trabaja aquí.
-- Verificar plan gratuito de Railway (3 servicios) y nombres de modelos.
+## Decisiones (detalle en el `plan.md` de cada spec)
+- **002-a…g** (aprobadas 2026-12-08): búsqueda que ignora mayúsculas, tildes y una «s»/«es» final; nombre repetido sin
+  distinguir mayúsculas ni tildes → 409; listas por id; `PUT` completo; 422 en español; pruebas en `pos_test`; clave
+  con espacios internos → 401.
+- **003-a…i** (aprobadas 2026-12-08): 9 ventas del seed repartidas entre las 00:00 de Bogotá y la carga; listado de
+  ventas con líneas; `from`/`to` como días de Colombia; más vendidos por unidades, dinero y nombre; 404 antes que 409;
+  `created_at` con `-05:00`; `low_stock` de la 201 solo con productos de la venta; truncado con `sale_items`; punto
+  de extensión de la 005 después del `commit`.
+- **004-a…e** (aprobadas 2026-12-08): clave en `sessionStorage`; buscador en el navegador; `/estado` conserva la
+  página de la 001; sin simulaciones.
+- **005** (aprobadas por la persona para avanzar el 2026-12-08; falta revisión del otro integrante):
+  - 005-a El resumen lista los productos en stock bajo con nombre, stock y mínimo.
+  - 005-b `data` de `sale`: `{sale_id, created_at, payment_method, total, items[]}`; el Worker traduce el método.
+  - 005-c `data` de `daily_summary`: `{date, total, sales_count, low_stock[]}`, calculado en la petición.
+  - 005-d `POST /api/notifications/daily-summary` → 202 aunque el notificador falte o falle.
+  - 005-e El backend envía solo con `NOTIFIER_URL` y `WEBHOOK_SECRET`; fallos como WARNING, sin reintentos ni secreto.
+  - 005-f Correos en texto plano con textos literales del plan; `formatCOP` propio; 502 si Resend falla.
+  - 005-g Pruebas del Worker con `node --test` + `tsc --noEmit` (el `curl` a `wrangler dev` se cambió por
+    `handler.test.ts` porque Windows bloquea `workerd.exe`).
+  - 005-h `conftest.py` apaga el notificador por defecto.
+  - 005-i Botón en `SendSummaryButton.jsx`; `Jarvis.jsx` y `client.js` con líneas fijas para no chocar con la 006.
+- **006** (aprobadas por la persona para avanzar el 2026-12-08; falta revisión del otro integrante):
+  - 006-a Búsqueda tolerante resuelta por 002-a; `consultar_stock` pasa el nombre tal cual.
+  - 006-b `create_agent` con `LLM_MODEL` «proveedor:modelo», creado dentro de cada petición y dentro del `try`.
+  - 006-c Cualquier fallo del agente o del modelo → 503 «Jarvis no está disponible por ahora…»; log solo el tipo.
+  - 006-d Herramientas: 200 tal cual; 422 → `{"error": ...}` al modelo; otro código o error de red → 503.
+  - 006-e Pregunta de 1 a 300 caracteres (tras quitar espacios) o 422; la clave se valida antes (401).
+  - 006-f `timeout=10` por llamada al backend, 25 s por pregunta, `recursion_limit` 10; el frontend corta a 30 s.
+  - 006-g `tools_used`: nombres de las herramientas usadas, sin repetidos y en orden.
+  - 006-h Fecha del prompt: día en español + fecha ISO de America/Bogota, calculada en cada petición.
+  - 006-i Prompt de `references/agente.md` más dos líneas (solo consultar; formato `$86.400`).
+  - 006-j Parámetros sin `Optional` (texto vacío = no enviar); `consultar_stock` con nombre vacío no llama al backend.
+  - 006-k Chat en `JarvisChat.jsx` y `api/agent.js`; en `Jarvis.jsx` solo un `import` y una línea.
+
+## Avisos técnicos
+- PostgreSQL local: en este equipo `pos-db` usa el puerto 5433 (el 5432 lo ocupa un PostgreSQL de Windows).
+- Verificar el plan gratuito de Railway (3 servicios) y los nombres de modelos antes de desplegar.

@@ -17,8 +17,8 @@ Trabajo del SENA, en parejas, desarrollado con desarrollo guiado por especificac
 | `worker/` | `notifier`, envía los correos | Cloudflare Workers (TypeScript), Resend | Cloudflare |
 | `frontend/` | Pantallas de la tienda y chat con Jarvis | React, Vite | Vercel |
 
-Especificaciones en `specs/`, constitution en `.specify/memory/constitution.md` y evidencia de despliegue en
-`docs/despliegue.md`.
+Especificaciones en `specs/`, constitution en `.specify/memory/constitution.md` y guía de despliegue paso a paso en
+[`docs/despliegue.md`](docs/despliegue.md).
 
 ## Hoja de ruta: las specs
 
@@ -27,61 +27,58 @@ El proyecto se construye en 7 specs, en este orden. Cada una tiene su carpeta en
 terminar). El texto completo de cada spec y sus criterios está en
 [`.claude/skills/pos-jarvis/references/specs.md`](.claude/skills/pos-jarvis/references/specs.md).
 
-**Leyenda:** ✅ hecho · 🔄 en curso · 📝 especificada, falta aprobar · ⬜ no iniciado · ❌ cancelado
+**Leyenda:** ✅ hecho · 🔄 en curso · ⬜ no iniciado / pendiente
 
-| Spec | Qué hace | Resp. | Depende de | Especificación | Plan y tareas | Código | Desplegada |
+**En una línea:** el código de las specs 001 a 006 está terminado y probado en local (2026-12-08). **Nada está
+desplegado todavía.** El despliegue se hace siguiendo [`docs/despliegue.md`](docs/despliegue.md).
+
+| Spec | Qué hace | Resp. | Depende de | Especificación | Plan y tareas | Código y pruebas locales | Desplegada |
 |---|---|---|---|---|---|---|---|
-| [001 Esqueleto y despliegue](specs/001-esqueleto-despliegue/spec.md) | Los 4 componentes con su ruta de salud, publicados por CLI | A y B | — | ✅ Aprobada | ✅ | ✅ 16/19 tareas | ⬜ |
-| [002 Productos e inventario](specs/002-productos-inventario/spec.md) | Clave de acceso, crear, editar, buscar y desactivar productos, stock bajo | A | 001 | 📝 Borrador | ⬜ | ⬜ | ⬜ |
-| [003 Ventas](specs/003-ventas/spec.md) | Venta de varios productos en una transacción, descuento de inventario, resumen del día, más vendidos, datos de prueba | A | 002 | 📝 Borrador | ⬜ | ⬜ | ⬜ |
-| [004 Pantallas del POS](specs/004-pantallas-pos/spec.md) | Acceso, inventario, vender con carrito y resumen del día | B | 002 y 003 | 📝 Borrador | ⬜ | ⬜ | ⬜ |
-| [005 Correos](specs/005-notificaciones-correo/spec.md) | Correo de venta, de stock bajo y resumen del día | B | 003 y 004 | 📝 Borrador | ⬜ | ⬜ | ⬜ |
-| [006 Jarvis](specs/006-agente-jarvis/spec.md) | Agente con 4 consultas de solo lectura y pantalla de chat | A | 003 y 004 | 📝 Borrador | ⬜ | ⬜ | ⬜ |
-| [007 Voz (opcional)](specs/007-voz/spec.md) | Preguntar a Jarvis hablando y escuchar la respuesta | B | 006 desplegada | 📝 Borrador | ⬜ | ⬜ | ⬜ |
+| [001 Esqueleto y despliegue](specs/001-esqueleto-despliegue/spec.md) | Los 4 componentes con su ruta de salud, publicados por CLI | A y B | — | ✅ Aprobada | ✅ | ✅ 16/19 tareas | ⬜ T017–T019 |
+| [002 Productos e inventario](specs/002-productos-inventario/spec.md) | Clave de acceso, crear, editar, buscar y desactivar productos, stock bajo | A | 001 | ✅ Aprobada (falta firma del otro integrante) | ✅ | ✅ | ⬜ |
+| [003 Ventas](specs/003-ventas/spec.md) | Venta de varios productos en una transacción, descuento de inventario, resumen del día, más vendidos, datos de prueba | A | 002 | ✅ Aprobada | ✅ | ✅ | ⬜ |
+| [004 Pantallas del POS](specs/004-pantallas-pos/spec.md) | Acceso, inventario, vender con carrito y resumen del día | B | 002 y 003 | ✅ Aprobada (falta firma del otro integrante) | ✅ | ✅ (probadas en navegador) | ⬜ |
+| [005 Correos](specs/005-notificaciones-correo/spec.md) | Correo de venta, de stock bajo y resumen del día | B | 003 y 004 | ✅ Aprobada (falta revisión del otro integrante) | ✅ | ✅ (sin correo real) | ⬜ |
+| [006 Jarvis](specs/006-agente-jarvis/spec.md) | Agente con 4 consultas de solo lectura y pantalla de chat | A | 003 y 004 | ✅ Aprobada (falta revisión del otro integrante) | ✅ | ✅ (sin clave de IA real) | ⬜ |
+| [007 Voz (opcional)](specs/007-voz/spec.md) | Preguntar a Jarvis hablando y escuchar la respuesta | B | 006 desplegada | ⬜ Borrador | ⬜ | ⬜ No se hará antes de la entrega | ⬜ |
+
+Pruebas automáticas que pasan hoy (2026-12-08): **backend 270** (PostgreSQL real, base `pos_test`), **agente 43**
+(modelo falso, sin red ni clave de IA), **Worker 15/15** y `tsc --noEmit` limpio, **frontend** `npm run build` y
+`npm run lint` sin errores. Versiones fijadas en `backend/requirements.txt` y `agent/requirements.txt`.
 
 ### Qué está hecho y qué falta
 
 **✅ Hecho**
 - [x] Equipo de agentes del proyecto y skill `pos-jarvis` (ver [`docs/agentes.md`](docs/agentes.md)).
-- [x] Spec Kit instalado y constitution 1.0.0 ratificada.
-- [x] Spec 001: spec, plan y tareas aprobados.
-- [x] Spec 001: backend y agente con `/health`, conexión a PostgreSQL, CORS y pruebas.
-- [x] Spec 001: Worker `notifier` (rechaza métodos y secretos inválidos).
-- [x] Spec 001: frontend «Mi Tienda POS» con el estado de los servicios.
-- [x] Spec 001: prueba integrada en local de los 4 componentes y README con los comandos.
-- [x] Specs 002 a 007 redactadas como borrador.
-- [x] Repositorio en GitHub.
+- [x] Spec Kit instalado y constitution 1.0.0 ratificada; repositorio en GitHub.
+- [x] Specs 001 a 006: especificación, plan y tareas, con sus decisiones (002-a…g, 003-a…i, 004-a…e, 005-a…i,
+      006-a…k) anotadas en cada `plan.md`.
+- [x] 001: los 4 componentes con `/health`, CORS y prueba integrada en local.
+- [x] 002 y 003: API de productos, ventas y reportes; una transacción por venta, 409 sin cambios si falta stock,
+      «hoy» en hora de Colombia, `seed.py --reset` (9 ventas, $86.400). Fusionado en `main` (PR #1).
+- [x] 004: pantallas Acceso, Inventario, Vender y Jarvis (resumen del día). Fusionado en `main` (PR #1).
+- [x] 005: Worker `notifier` con Resend, eventos `sale` y `low_stock` después de confirmar la venta,
+      `POST /api/notifications/daily-summary` y botón «Enviar resumen».
+- [x] 006: agente con 4 herramientas de solo lectura, `POST /chat` y chat en la pantalla Jarvis.
+- [x] Prueba completa en navegador (1280×720) con backend, agente y frontend en local: acceso con clave; resumen
+      $86.400 / 9 / 2; «Enviar resumen»; 10 Galletas → «Stock insuficiente: Galletas (disponible 5)» con el carrito
+      intacto; venta de demostración → «Venta 10 registrada», $11.700, Papas 45 g en stock bajo; resumen $98.100 /
+      10; backend apagado → «No se pudo conectar…» + «Reintentar» que recupera; F5 mantiene la sesión; chat sin clave
+      de IA → «Jarvis no está disponible por ahora…».
+- [x] Revisión del diff por el `arquitecto` (sin bloqueantes) y guía de despliegue
+      [`docs/despliegue.md`](docs/despliegue.md).
 
 **⬜ Falta**
-- [ ] Spec 001, T017–T019: desplegar en Railway, Cloudflare y Vercel, verificar las 4 URL públicas y revisión final.
-- [ ] Aprobar las specs 002 a 007 (el otro integrante las revisa y se resuelven sus `[NEEDS CLARIFICATION]`).
-- [ ] Specs 002 y 003: plan, tareas, código, pruebas P01–P08 y despliegue.
-- [ ] Spec 004: plan, tareas, pantallas, prueba P14 y despliegue.
-- [ ] Spec 005: plan, tareas, correos, pruebas P09–P10 y despliegue.
-- [ ] Spec 006: plan, tareas, Jarvis, pruebas P11–P13 y despliegue.
-- [ ] Spec 007 (opcional): solo si 001 a 006 están desplegadas.
-- [ ] Dos ensayos completos, video de respaldo y `docs/despliegue.md` con las URL finales.
-
-### Decisiones que debe tomar la pareja antes de aprobar
-
-Cada spec en borrador deja una pregunta marcada `[NEEDS CLARIFICATION]`, con la recomendación del `arquitecto`:
-
-| Spec | Pregunta | Recomendación |
-|---|---|---|
-| 002 | ¿La búsqueda de productos ignora tildes y plurales («cafe», «gaseosas»)? | Sí: ignorar tildes y mayúsculas y quitar la «s» o «es» final |
-| 003 | ¿Cómo reparten los datos de prueba la hora de las 9 ventas para que siempre caigan hoy? | Repartirlas entre las 00:00 de hoy (Colombia) y el momento de la carga |
-| 004 | ¿La pantalla impide agregar más unidades que el stock mostrado? | No: que el sistema rechace la venta (así se demuestra P05) |
-| 005 | ¿El correo de resumen lista los productos bajos o solo dice cuántos son? | Listarlos con nombre, stock y mínimo |
-| 006 | ¿Jarvis encuentra «gaseosas» aunque el producto se llame «Gaseosa 400 ml»? | Sí, resuelto con la búsqueda de la 002 |
-| 007 | ¿La pregunta dictada se envía sola o se pulsa «Enviar»? | Pulsar «Enviar», para corregir la transcripción |
-
-Otros puntos detectados al redactar, que se resuelven en el plan de cada spec:
-- Los errores 422 deben llegar como texto en español, no como la lista en inglés que da el framework por defecto (002).
-- Faltan los campos exactos de los correos `sale` y `daily_summary` (005), y qué devuelve el listado de ventas (003).
-- El resumen del día vive en la pantalla «Jarvis»: la 004 pone las tarjetas, la 005 el botón «Enviar resumen» y la
-  006 el chat.
-- Fecha de la voz (007): el cronograma despliega Jarvis el martes 8, así que la condición «001 a 006 desplegadas el
-  lunes 7» la cancela casi seguro. Hay que decidir si basta con que la 006 esté desplegada.
+- [ ] **Desplegar todo** (Railway, Cloudflare y Vercel) siguiendo [`docs/despliegue.md`](docs/despliegue.md): 001
+      T017–T019 y las tareas de despliegue de 002 a 006. Antes: cuentas, `login` de cada CLI y los dos secretos.
+- [ ] Probar Jarvis con una clave de IA real (`GOOGLE_API_KEY`): P11–P13 (006 T010).
+- [ ] Probar el correo real con una cuenta de Resend: P09–P10 (005 T013).
+- [ ] Pruebas P01–P14 en las URL públicas.
+- [ ] Revisión del otro integrante (T001 de 002, 004, 005 y 006) y pull request de esta rama.
+- [ ] Sin probar en local: proyector real a 5 m, borrar `pos_api_key` en DevTools, «Desactivar» por clic (sí por
+      API), `wrangler dev` (Windows bloquea `workerd.exe`; el Worker se probó con `npm test`).
+- [ ] Miércoles 9, antes de presentar: `seed.py --reset` contra producción y abrir las URL de salud.
+- [ ] 007 Voz: opcional, no se hará antes de la entrega.
 
 **Entrega: miércoles 9 de diciembre de 2026.** Cronograma y estado al día en
 [`.claude/skills/pos-jarvis/references/estado.md`](.claude/skills/pos-jarvis/references/estado.md).
@@ -126,7 +123,12 @@ la carpeta y se invocan por su nombre:
 | `desplegador` | [`.claude/agents/desplegador.md`](.claude/agents/desplegador.md) | Sonnet | Despliegue por CLI y evidencia |
 | `explore` | [`.claude/agents/explore.md`](.claude/agents/explore.md) | Haiku | Búsquedas y lecturas rápidas |
 
-Qué hizo cada agente hasta ahora, y cómo usarlos: [`docs/agentes.md`](docs/agentes.md). Reglas del flujo:
+Trabajaron de verdad en este repositorio: el `arquitecto` escribió las specs 002 a 007, los planes y tareas de 005 y
+006 (con la API de LangChain comprobada instalándola) y revisó el diff; el `programador` implementó el esqueleto de la
+001, el Worker y los eventos de correo de la 005 y el agente y el chat de la 006, con sus pruebas. El `desplegador`
+entra cuando estén las cuentas y los `login`.
+
+Registro fecha a fecha y cómo usarlos: [`docs/agentes.md`](docs/agentes.md). Reglas del flujo:
 [`AGENTS.md`](AGENTS.md).
 
 ## Requisitos
@@ -140,22 +142,29 @@ Qué hizo cada agente hasta ahora, y cómo usarlos: [`docs/agentes.md`](docs/age
 Abre una terminal de PowerShell por componente, desde la raíz del repositorio. Cada carpeta tiene un `.env.example`:
 cópialo como `.env` (o `.dev.vars` en `worker/`) y completa los valores. Nunca subas esos archivos a Git.
 
-Comandos probados el 2026-12-06 en Windows 11 con PowerShell.
+Comandos probados el 2026-12-08 en Windows 11 con PowerShell.
 
 **1. Base de datos (una sola vez; después basta `docker start pos-db`)**
 
 ```powershell
 docker run --name pos-db -e POSTGRES_PASSWORD=pos -e POSTGRES_DB=pos -p 5432:5432 -d postgres:17
+docker exec pos-db createdb -U postgres pos_test   # base aparte para las pruebas del backend
 ```
+
+Si el puerto 5432 ya está ocupado (por ejemplo, un PostgreSQL de Windows), usa `-p 5433:5432` y cambia el puerto en
+`DATABASE_URL` y `TEST_DATABASE_URL` de `backend/.env`.
 
 **2. Archivos de variables locales (una sola vez)**
 
 ```powershell
-Copy-Item backend\.env.example backend\.env
-Copy-Item agent\.env.example agent\.env
-Copy-Item frontend\.env.example frontend\.env
-Copy-Item worker\.dev.vars.example worker\.dev.vars   # y escribe un WEBHOOK_SECRET de prueba
+Copy-Item backend\.env.example backend\.env       # escribe una API_KEY de prueba
+Copy-Item agent\.env.example agent\.env           # la misma API_KEY; GOOGLE_API_KEY si la tienes
+Copy-Item frontend\.env.example frontend\.env     # solo URL, nunca claves
+Copy-Item worker\.dev.vars.example worker\.dev.vars   # WEBHOOK_SECRET igual al del backend; RESEND_API_KEY y NOTIFY_TO
 ```
+
+Sin `NOTIFIER_URL` el backend solo anota los correos en el log; sin `GOOGLE_API_KEY` Jarvis responde «no está
+disponible por ahora» y el resto del POS funciona igual.
 
 **3. Backend (terminal 1)**: http://localhost:8000/health
 
@@ -163,17 +172,18 @@ Copy-Item worker\.dev.vars.example worker\.dev.vars   # y escribe un WEBHOOK_SEC
 cd backend
 py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m pytest -q
+.venv\Scripts\python.exe -m pytest -q          # 270 passed (usa TEST_DATABASE_URL, base pos_test)
+.venv\Scripts\python.exe seed.py --reset       # 6 productos y 9 ventas de hoy: $86.400
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
 
-**4. Agente (terminal 2)**: http://localhost:8001/health
+**4. Agente Jarvis (terminal 2)**: http://localhost:8001/health
 
 ```powershell
 cd agent
 py -3.12 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m pytest -q
+.venv\Scripts\python.exe -m pytest -q          # 43 passed (modelo falso: no necesita red ni clave de IA)
 .venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8001
 ```
 
@@ -182,18 +192,26 @@ py -3.12 -m venv .venv
 ```powershell
 cd worker
 npm install
+npm test                                       # 15 pruebas (textos de los correos y 405/401/400/202/502)
+npm run check                                  # tsc --noEmit
 npx wrangler dev --port 8787
 ```
+
+En este equipo Windows bloquea `workerd.exe` y `wrangler dev` no arranca; por eso el Worker se prueba con `npm test`,
+que llama al manejador directamente.
 
 **6. Frontend (terminal 4)**: http://localhost:5173
 
 ```powershell
 cd frontend
 npm install
+npm run lint
+npm run build
 npm run dev
 ```
 
-La pantalla «Mi Tienda POS» debe mostrar **En línea** en «Backend» y en «Agente Jarvis».
+http://localhost:5173/estado (no pide clave) debe mostrar **En línea** en «Backend» y en «Agente Jarvis». Para usar
+el POS, entra con la `API_KEY` del backend.
 
 Notas:
 - Se usa `.venv\Scripts\python.exe -m ...` en vez de activar el entorno, porque PowerShell a veces bloquea
@@ -203,5 +221,6 @@ Notas:
 
 ## Despliegue
 
-Solo por línea de comandos (Railway CLI, Vercel CLI y Wrangler). Pasos y evidencia en
-[`docs/despliegue.md`](docs/despliegue.md).
+Nada está desplegado todavía. Solo por línea de comandos (Railway CLI, Vercel CLI y Wrangler), en el orden y con los
+comandos de la guía paso a paso [`docs/despliegue.md`](docs/despliegue.md), donde también se anotan las URL y la
+evidencia.

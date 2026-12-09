@@ -1,8 +1,9 @@
-fastapi
-uvicorn[standard]
-sqlalchemy>=2
-psycopg[binary]
-httpx
-python-dotenv
-tzdata
-pytest
+# Versiones fijadas el 2026-12-08 tras pasar las pruebas en local (270 passed).
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.9
+httpx==0.29.0
+python-dotenv==1.2.4
+tzdata==2026.6
+pytest==9.2.0

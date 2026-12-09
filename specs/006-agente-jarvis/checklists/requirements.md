@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,8 +31,8 @@
 
 ## Notes
 
-- Queda 1 marca [NEEDS CLARIFICATION] en FR-011 (búsqueda sin tildes y en plural), ligada a la búsqueda del backend de
-  la spec 002. Recomendación: sí. Resolver con `/speckit.clarify` y coordinar con quien escribe la 002 antes de planear.
+- 2026-12-08: la marca [NEEDS CLARIFICATION] de FR-011 quedó resuelta por la decisión 002-a del backend (búsqueda sin
+  mayúsculas, tildes ni «s»/«es» final). Registrada como «006-a resuelta por 002-a, 2026-12-08». Plan y tareas listos.
 - Los nombres de las cuatro consultas (`ventas_del_dia`, etc.) aparecen porque se muestran en pantalla («Herramienta:
   ...», RF10) y son parte del contrato de `references/agente.md`, no decisiones de implementación. Lo mismo para el
   límite de 300 caracteres y los códigos del servicio, que se citan como referencia y no se redefinen.

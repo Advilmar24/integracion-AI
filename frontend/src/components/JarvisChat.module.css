@@ -1,0 +1,59 @@
+.chat {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+}
+
+.title {
+  font-size: 1.6rem;
+  margin: 0 0 0.75rem;
+}
+
+.help {
+  font-size: 1.2rem;
+  color: #4a5568;
+  margin: 0 0 1rem;
+}
+
+.message {
+  background: #ffffff;
+  border: 2px solid #cbd5e0;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.question {
+  font-size: 1.2rem;
+  color: #4a5568;
+  margin: 0 0 0.25rem;
+}
+
+.answer {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+
+.tool {
+  font-size: 1rem;
+  color: #718096;
+  margin: 0;
+}
+
+.form {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.input {
+  flex: 1 1 300px;
+  font-size: 1.3rem;
+  padding: 0.75rem 1rem;
+}
+
+.button {
+  font-size: 1.3rem;
+  padding: 0.75rem 1.5rem;
+}

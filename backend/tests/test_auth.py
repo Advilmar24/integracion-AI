@@ -26,6 +26,7 @@ PROTECTED_ROUTES = [
     ("GET", "/api/sales", None),
     ("GET", "/api/summary/today", None),
     ("GET", "/api/reports/top-products", None),
+    ("POST", "/api/notifications/daily-summary", None),
 ]
 ERROR = {"detail": "Falta la clave o es incorrecta"}
 

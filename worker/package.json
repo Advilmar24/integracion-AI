@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "test": "node --test test/mail.test.ts test/handler.test.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261203.1",

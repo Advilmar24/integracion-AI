@@ -4,14 +4,14 @@
 
 **Created**: 2026-12-07
 
-**Status**: Borrador (pendiente de aprobación). Decisiones 003-a a 003-i aprobadas el 2026-12-08 (ver plan.md)
+**Status**: Aprobada (T001). Decisiones 003-a a 003-i aprobadas el 2026-12-08 (ver plan.md); código fusionado en `main` (PR #1).
 
 **Input**: User description: "Como administrador quiero registrar ventas de varios productos que descuenten inventario
 y consultar el resumen del día y lo más vendido."
 
 **Responsables**: A · **Depende de**: 002
 
-**Implementación**: ⬜ No iniciada
+**Implementación**: ✅ Código y pruebas locales (2026-12-08) · ⬜ Despliegue
 
 ## User Scenarios & Testing *(mandatory)*
 

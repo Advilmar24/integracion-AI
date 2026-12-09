@@ -1,3 +1,5 @@
+import { buildMail } from "./mail.ts";
+
 export interface Env {
   WEBHOOK_SECRET: string;
   RESEND_API_KEY: string;
@@ -15,13 +17,28 @@ export default {
       return new Response("No autorizado", { status: 401 });
     }
 
-    const event = (await req.json().catch(() => null)) as { type?: unknown } | null;
-    if (!event || typeof event.type !== "string") {
+    const event = await req.json().catch(() => null);
+    const mail = buildMail(event);
+    if (!mail) {
       return new Response("Evento inválido", { status: 400 });
     }
 
-    console.log(`Evento recibido: ${event.type}`);
-    // Spec 005: aquí se arma y envía el correo con Resend
+    const type = (event as { type: string }).type;
+    let r: Response;
+    try {
+      r = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: "POS Jarvis <onboarding@resend.dev>", to: [env.NOTIFY_TO], ...mail }),
+      });
+    } catch {
+      console.log(`Resend no respondió (${type})`);
+      return new Response("Envío fallido", { status: 502 });
+    }
+    if (!r.ok) {
+      console.log(`Resend respondió ${r.status} (${type})`);
+      return new Response("Envío fallido", { status: 502 });
+    }
     return new Response(null, { status: 202 });
   },
 };
