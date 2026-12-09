@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,8 +31,9 @@
 
 ## Notes
 
-- Queda 1 marca [NEEDS CLARIFICATION] (FR-008: listar o solo contar los productos bajos en el correo de resumen), con
-  recomendación: listarlos. Resolver en clarify antes del plan.
+- La marca [NEEDS CLARIFICATION] de FR-008 se resolvió el 2026-12-08 con la recomendación (005-a: el resumen lista
+  los productos bajos con nombre, stock y mínimo), por instrucción de la persona; pendiente de revisión del otro
+  integrante.
 - Se menciona la espera de 5 segundos y la limitación del remitente de prueba porque son restricciones de la entrega y
   del servicio gratuito, no decisiones de implementación. Los contratos exactos se citan desde
   `references/notificaciones.md`.

@@ -79,6 +79,7 @@ export async function apiFetch(path, options = {}) {
 
 export const validateKey = (key) => apiFetch('/api/summary/today', { key, notify401: false })
 export const getSummaryToday = () => apiFetch('/api/summary/today')
+export const sendDailySummary = () => apiFetch('/api/notifications/daily-summary', { method: 'POST' })
 export const getProducts = () => apiFetch('/api/products')
 export const createProduct = (data) => apiFetch('/api/products', { method: 'POST', body: data })
 export const updateProduct = (id, data) => apiFetch(`/api/products/${id}`, { method: 'PUT', body: data })

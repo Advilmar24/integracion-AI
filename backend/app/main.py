@@ -10,7 +10,7 @@ from app.config import settings
 from app.database import engine
 from app.errors import validation_exception_handler
 from app.models import Base
-from app.routers import products, reports, sales
+from app.routers import notifications, products, reports, sales
 
 logger = logging.getLogger(__name__)
 
@@ -42,6 +42,7 @@ app.add_exception_handler(RequestValidationError, validation_exception_handler)
 app.include_router(products.router)
 app.include_router(sales.router)
 app.include_router(reports.router)
+app.include_router(notifications.router)
 
 
 @app.get("/health")

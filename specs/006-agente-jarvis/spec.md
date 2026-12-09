@@ -4,14 +4,14 @@
 
 **Created**: 2026-12-07
 
-**Status**: Borrador (pendiente de aprobación)
+**Status**: Aprobada por la persona para avanzar (2026-12-08). 006-a resuelta por 002-a; decisiones 006-b a 006-k en `plan.md`. Falta la revisión formal del otro integrante (T001).
 
 **Input**: User description: "Como administrador quiero preguntar en español por las ventas y el inventario y recibir
 respuestas basadas solo en datos del sistema."
 
 **Responsables**: A · **Depende de**: 003 y 004
 
-**Implementación**: ⬜ No iniciada
+**Implementación**: ✅ Código y pruebas locales (2026-12-08) · ⬜ Despliegue
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -230,10 +230,9 @@ cifras, productos y consultas usadas.
   pasos, el servicio MUST responder «no disponible» con un mensaje claro en español, sin cifras; el resto del POS
   (vender, inventario, resumen) MUST seguir funcionando.
 - **FR-011**: La consulta de stock por nombre MUST encontrar el producto aunque la pregunta lo escriba en minúsculas o
-  mayúsculas. [NEEDS CLARIFICATION: ¿debe encontrarlo también sin tildes y en plural («cafe», «gaseosas»)?
-  Recomendación: sí, resolviéndolo en la búsqueda del backend de la spec 002 (ignorar tildes y quitar la «s» final),
-  para no depender de que el modelo pase el nombre en singular y con tildes. Si se responde no, el escenario 1 de la
-  historia 3 depende del modelo y puede fallar.]
+  mayúsculas, sin tildes o en plural («GASEOSA», «cafe», «gaseosas»). Lo resuelve la búsqueda tolerante del backend
+  (decisión 002-a: ignora mayúsculas, tildes y una «s»/«es» final); el asistente pasa el nombre tal como lo entiende.
+  *(006-a resuelta por 002-a, 2026-12-08.)*
 - **FR-012**: El modelo de lenguaje MUST poder cambiarse solo con configuración del asistente (modelo y clave), sin
   cambiar código ni consultas, y las cifras MUST ser las mismas con cualquiera de los dos modelos previstos (P13, RF11).
 - **FR-013**: El servicio del asistente MUST exigir la misma clave de administrador que el backend y aceptar

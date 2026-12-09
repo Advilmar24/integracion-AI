@@ -43,8 +43,17 @@ la spec o el plan, lo preguntan en vez de inventarlo.
 | 2026-12-07 | `arquitecto` (Opus) | Specs 002 y 003: `spec.md` y checklist; cifras de prueba verificadas contra los datos del plan | ✅ 12 historias, 28 requisitos, 1 duda abierta por spec |
 | 2026-12-07 | `arquitecto` (Opus) | Specs 004 y 005: `spec.md` y checklist | ✅ 10 historias, 29 requisitos, 1 duda abierta por spec |
 | 2026-12-07 | `arquitecto` (Opus) | Specs 006 y 007: `spec.md` y checklist | ✅ 10 historias, 26 requisitos, 1 duda abierta por spec |
-| — | `desplegador` | Spec 001, T017–T018: despliegue por CLI | ⬜ Pendiente (faltan cuentas y `login`) |
-| — | `arquitecto` | Spec 001, T019: revisión final | ⬜ Pendiente |
+| 2026-12-08 | Diego (DiegoA-01) | Specs 002, 003 y 004: plan, tareas y decisiones 002-a–g, 003-a–i, 004-a–e; backend de productos, ventas y reportes con pruebas; pantallas Acceso, Inventario, Vender y Jarvis | ✅ PR #1 fusionado en `main` |
+| 2026-12-08 | `arquitecto` (Opus) | Spec 005: plan y tareas, decisiones 005-a–i | ✅ 16 tareas, contratos de los correos fijados |
+| 2026-12-08 | `arquitecto` (Opus) | Spec 006: plan y tareas, decisiones 006-a–k; API de `create_agent` comprobada instalando langchain 1.5.2 | ✅ 13 tareas |
+| 2026-12-08 | `programador` (Sonnet) | Spec 005, Worker: `mail.ts`, `index.ts` con Resend y pruebas | ✅ `npm test` y `tsc --noEmit` limpios |
+| 2026-12-08 | `programador` (Sonnet) | Spec 005, backend: `notifier.py`, `POST /api/notifications/daily-summary`, eventos `sale` y `low_stock` después del `commit`; botón `SendSummaryButton` | ✅ 28 pruebas nuevas |
+| 2026-12-08 | `programador` (Sonnet) | Spec 006: `tools.py`, `prompt.py`, `agent.py`, `POST /chat`; `JarvisChat.jsx` y `api/agent.js` | ✅ 43 pruebas del agente (modelo falso) |
+| 2026-12-08 | `programador` (Sonnet) | Spec 004, T016: «Desactivar» comprobado por API | ✅ |
+| 2026-12-08 | `arquitecto` (Opus) | Revisión del diff de 005 y 006 (transacciones, zona horaria, CORS, secretos, contratos) | ✅ Sin bloqueantes; correcciones aplicadas (versiones del agente, guía de despliegue) |
+| 2026-12-08 | Hilo principal (orquestador) | Prueba en navegador de 004–006 (1280×720), `test/handler.test.ts` del Worker (405/401/400/202/502), corrección de `JarvisChat.jsx` y guía [`despliegue.md`](despliegue.md) | ✅ Backend 270, agente 43, Worker 15/15, frontend `build` y `lint` limpios |
+| — | `desplegador` | Despliegue de 001 a 006 por CLI siguiendo [`despliegue.md`](despliegue.md) | ⬜ Pendiente (faltan cuentas y `login`) |
+| — | `arquitecto` | Spec 001, T019 y cierre de 002–006: revisión final en producción | ⬜ Pendiente |
 
 Nota: los tres `programador` del 2026-12-06 se lanzaron con las instrucciones de `programador.md` antes de que Claude
 Code registrara los agentes del repositorio, que se cargan al abrir una sesión nueva. Desde el 2026-12-07 se invocan

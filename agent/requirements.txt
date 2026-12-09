@@ -1,6 +1,12 @@
-fastapi
-uvicorn[standard]
-httpx
-python-dotenv
-tzdata
-pytest
+# Versiones fijadas el 2026-12-08 tras pasar las pruebas en local (43 passed).
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+httpx==0.29.0
+python-dotenv==1.2.4
+tzdata==2026.6
+pytest==9.2.0
+langchain==1.5.2
+langchain-core==1.9.2
+langgraph==1.2.25
+langchain-anthropic==1.9.0
+langchain-google-genai==4.6.0

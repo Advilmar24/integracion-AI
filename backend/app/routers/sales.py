@@ -1,7 +1,7 @@
 """Rutas de ventas."""
 from dataclasses import asdict
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app import dates
@@ -9,6 +9,7 @@ from app.database import get_db
 from app.models import Sale
 from app.schemas import LowStockOut, SaleCreate, SaleCreatedOut, SaleItemOut, SaleOut
 from app.security import require_api_key
+from app.services import notifier
 from app.services import sales as sale_service
 from app.services.products import ProductNotFound
 from app.services.sales import InsufficientStock, SaleTotalTooLarge
@@ -36,7 +37,9 @@ def _to_sale_out(sale: Sale) -> SaleOut:
 
 
 @router.post("", response_model=SaleCreatedOut, status_code=201)
-def post_sale(data: SaleCreate, db: Session = Depends(get_db)):
+def post_sale(
+    data: SaleCreate, background_tasks: BackgroundTasks, db: Session = Depends(get_db)
+):
     try:
         r = sale_service.create_sale(db, data)
     except ProductNotFound as e:
@@ -45,11 +48,12 @@ def post_sale(data: SaleCreate, db: Session = Depends(get_db)):
         raise HTTPException(status_code=409, detail=str(e))
     except SaleTotalTooLarge as e:
         raise HTTPException(status_code=422, detail=str(e))
-    # Punto de extensión (spec 005): con la venta YA confirmada, aquí se agregarán
-    #   background_tasks.add_task(<envío>, "sale", <datos de result>)
-    #   y, solo si result.low_stock no está vacío,
-    #   background_tasks.add_task(<envío>, "low_stock", {"products": [{"name", "stock", "min_stock"} de result.low_stock]})
-    # Nunca dentro de create_sale ni antes del commit. Un fallo del envío no deshace ni bloquea la venta.
+    # Venta YA confirmada (commit dentro de create_sale): avisos en segundo plano (spec 005)
+    background_tasks.add_task(notifier.send_event, "sale", notifier.sale_event_data(r))
+    if r.low_stock:
+        background_tasks.add_task(
+            notifier.send_event, "low_stock", notifier.low_stock_event_data(r.low_stock)
+        )
     return SaleCreatedOut(
         sale_id=r.sale_id,
         total=r.total,

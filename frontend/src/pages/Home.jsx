@@ -24,18 +24,25 @@ export default function Home() {
   const [backend, setBackend] = useState('checking')
   const [agent, setAgent] = useState('checking')
 
-  const runChecks = useCallback(async () => {
-    setBackend('checking')
-    setAgent('checking')
-    await Promise.all([
-      checkHealth(API_URL).then((ok) => setBackend(ok ? 'online' : 'offline')),
-      checkHealth(AGENT_URL).then((ok) => setAgent(ok ? 'online' : 'offline')),
-    ])
-  }, [])
+  // Los estados se actualizan cuando responde cada comprobación (no dentro del efecto).
+  const check = useCallback(
+    () =>
+      Promise.all([
+        checkHealth(API_URL).then((ok) => setBackend(ok ? 'online' : 'offline')),
+        checkHealth(AGENT_URL).then((ok) => setAgent(ok ? 'online' : 'offline')),
+      ]),
+    [],
+  )
 
   useEffect(() => {
-    runChecks()
-  }, [runChecks])
+    check()
+  }, [check])
+
+  function runChecks() {
+    setBackend('checking')
+    setAgent('checking')
+    check()
+  }
 
   const checking = backend === 'checking' || agent === 'checking'
 

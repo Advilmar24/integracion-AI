@@ -148,3 +148,10 @@ def snapshot(db_session):
         }
 
     return _snapshot
+
+
+@pytest.fixture(autouse=True)
+def no_notifier(monkeypatch):
+    """Ninguna prueba llama al Worker real aunque backend/.env tenga NOTIFIER_URL."""
+    monkeypatch.setattr(settings, "notifier_url", None)
+    monkeypatch.setattr(settings, "webhook_secret", None)

@@ -1,4 +1,7 @@
 # Copia este archivo como .dev.vars y completa los valores (.dev.vars no se sube a Git).
+# Igual al WEBHOOK_SECRET del backend
 WEBHOOK_SECRET=
+# Clave de Resend, empieza por re_
 RESEND_API_KEY=
+# Correo de la cuenta de Resend: con onboarding@resend.dev solo se entrega a ese correo
 NOTIFY_TO=

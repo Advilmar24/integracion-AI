@@ -4,14 +4,22 @@
 
 **Created**: 2026-12-07
 
-**Status**: Borrador (pendiente de aprobación)
+**Status**: Aprobada por la persona para avanzar (2026-12-08). Decisiones 005-a a 005-i en `plan.md`. Falta la revisión formal del otro integrante (T001).
 
 **Input**: User description: "Enviar un correo al registrar una venta, cuando un producto quede en stock bajo y cuando
 el administrador pida el resumen del día."
 
 **Responsables**: B · **Depende de**: 003 y 004
 
-**Implementación**: ⬜ No iniciada
+**Implementación**: ✅ Código y pruebas locales (2026-12-08) · ⬜ Despliegue
+
+## Clarifications
+
+### Session 2026-12-08
+
+- Q: ¿El correo de resumen lista los productos bajos o solo dice cuántos son? → A: los lista con nombre, stock y
+  mínimo (decisión **005-a**, aplicada el 2026-12-08 con la recomendación, por instrucción de la persona; pendiente
+  de revisión del otro integrante). Las decisiones técnicas 005-b a 005-i están en [plan.md](./plan.md#decisiones).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -160,10 +168,7 @@ correo.
 - **FR-007**: La pestaña Jarvis MUST tener el botón «Enviar resumen», deshabilitado mientras se procesa, que muestre la
   confirmación o el error en español.
 - **FR-008**: El resumen del día MUST calcular «hoy» en hora de Colombia e incluir fecha, total vendido, número de
-  ventas y productos en stock bajo
-  [NEEDS CLARIFICATION: ¿el correo de resumen lista los productos bajos o solo dice cuántos son? Recomendación:
-  listarlos con nombre, stock y mínimo, porque el sistema ya sabe consultarlos y el correo es más útil para la
-  demostración.]
+  ventas y la lista de productos en stock bajo, cada uno con nombre, stock y mínimo (005-a).
 - **FR-009**: La función de notificaciones MUST aceptar solo envíos con el secreto compartido y responder según el
   contrato de `references/notificaciones.md`: aceptado, evento inválido, no autorizado, método no permitido o envío
   fallido.
@@ -181,7 +186,7 @@ correo.
   `references/notificaciones.md`.
   - Venta: número de venta, productos (nombre, cantidad, subtotal), total y método de pago.
   - Stock bajo: productos con nombre, stock y mínimo.
-  - Resumen del día: fecha, total, número de ventas y stock bajo.
+  - Resumen del día: fecha, total, número de ventas y productos en stock bajo (nombre, stock y mínimo).
 - **Correo**: asunto y texto en español armados por la función a partir del evento; un único destinatario configurado.
 
 ## Success Criteria *(mandatory)*
