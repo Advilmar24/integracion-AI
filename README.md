@@ -75,8 +75,7 @@ Pruebas automáticas que pasan hoy (2026-12-08): **backend 270** (PostgreSQL rea
 - [ ] Probar el correo real con una cuenta de Resend: P09–P10 (005 T013).
 - [ ] Pruebas P01–P14 en las URL públicas.
 - [ ] Revisión del otro integrante (T001 de 002, 004, 005 y 006) y pull request de esta rama.
-- [ ] Sin probar en local: proyector real a 5 m, borrar `pos_api_key` en DevTools, «Desactivar» por clic (sí por
-      API), `wrangler dev` (Windows bloquea `workerd.exe`; el Worker se probó con `npm test`).
+- [ ] Sin probar en local: proyector real a 5 m y `wrangler dev` (Windows bloquea `workerd.exe`; el Worker se probó con `npm test`).
 - [ ] Miércoles 9, antes de presentar: `seed.py --reset` contra producción y abrir las URL de salud.
 - [ ] 007 Voz: opcional, no se hará antes de la entrega.
 

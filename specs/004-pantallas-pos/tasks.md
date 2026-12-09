@@ -225,11 +225,11 @@ esta fase lo comprueba de punta a punta y corrige lo que falte.
 
 ## Phase 8: Polish, despliegue y verificación en producción
 
-- [ ] T018 (B) Validación local completa
-  - Avance 2026-12-08: `npm run build` y `npm run lint` sin errores. Filas comprobadas en navegador (1280×720): 4, 5,
-    6, 10, 12–15, 22–23, 27. Fila 21 solo por API (`DELETE`), no por clic. Pendiente: fila 21 por clic, fila 24
-    (borrar `pos_api_key` en DevTools), fila 28 a 5 m y fila 29 (clave fuera de `dist/`), y la revisión de
-    `git diff`/`git grep` de abajo.
+- [x] T018 (B) Validación local completa — pendiente solo: fila 28 (proyector real a 5 m)
+  - Hecho 2026-12-08: `npm run build` y `npm run lint` sin errores ni avisos. Filas comprobadas en navegador
+    (1280×720): 4, 5, 6, 10, 12–15, 17, 21 (por clic: «Cancelar» no cambia nada; «Aceptar» desactiva y desaparece),
+    22–24 (clave cambiada a `x` → vuelve al acceso y `pos_api_key` se borra), 27 y 29 (la clave no está en `dist/`).
+    Se corrigió además que, si «Desactivar» da 404 (otra persona ya lo desactivó), la lista se refresca sola.
   - Comandos: `npm run build` y `npm run lint` sin errores; lista de comprobación filas 1–30 **en orden** contra el
     backend local recién cargado; fila 29 (la clave no aparece en `dist/`).
   - Revisar: `git diff --stat` solo toca `frontend/src/` (y `specs/`); `package.json` y `package-lock.json` sin

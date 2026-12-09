@@ -44,7 +44,9 @@
     22/5/37; $98.100 / 10; Inventario Papas y Galletas «Bajo»; backend apagado → «No se pudo conectar…» +
     «Reintentar» que recupera; F5 mantiene la sesión; chat sin clave de IA → «Jarvis no está disponible por ahora…»
     con «Reintentar» (se corrigió en `JarvisChat.jsx` que la pregunta no se veía junto al error).
-  - No probado: proyector real a 5 m, borrar `pos_api_key` en DevTools, «Desactivar» por clic, respuestas reales de
+  - Probado también (2026-12-08, 2.ª ronda): «Desactivar» por clic y refresco tras 404, clave falsa → acceso, tope de
+    300 caracteres, venta con el agente apagado.
+  - No probado: proyector real a 5 m, respuestas reales de
     IA (falta `GOOGLE_API_KEY`), correo real (falta cuenta de Resend), `wrangler dev`.
 
 ## Siguiente

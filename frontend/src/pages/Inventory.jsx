@@ -35,6 +35,8 @@ export default function Inventory() {
       reload()
     } catch (err) {
       setActionError(err.message)
+      // 404: otra persona ya lo desactivó; refrescar para que desaparezca de la lista
+      if (err.status === 404) reload()
     }
   }
 

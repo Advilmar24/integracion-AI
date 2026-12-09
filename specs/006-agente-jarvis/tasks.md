@@ -90,8 +90,9 @@ Corren **sin red ni clave de IA**. Una tarea solo se marca `[x]` si sus pruebas 
     de la 005 siguen visibles.
   - Hecho 2026-12-08 (navegador, agente sin clave de IA): la pregunta → mensaje «Jarvis no está disponible por
     ahora…» con «Reintentar»; se corrigió en `JarvisChat.jsx` que la pregunta no se veía junto al error. Tarjetas y
-    botón de la 005 visibles. Pendiente: «Enviar» deshabilitado con campo vacío, tope de 300 caracteres, clave
-    borrada del `sessionStorage` y venta con el agente detenido (US6.3).
+    botón de la 005 visibles. También comprobado: «Enviar» deshabilitado con el campo vacío; al escribir 312
+    caracteres el campo se queda en 300; clave cambiada en `sessionStorage` → vuelve al acceso; con el agente detenido
+    se registró una venta en «Vender» (US6.3).
 
 ## Phase 4: Con clave real, despliegue y producción (USUARIO)
 
