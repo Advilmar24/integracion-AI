@@ -5,6 +5,8 @@ import JarvisCore from './JarvisCore'
 import styles from './JarvisChat.module.css'
 
 const MAX = 300
+// Mismo corte que el diseño fijo de escritorio en JarvisChat.module.css y Jarvis.module.css
+const FIXED_LAYOUT = '(min-width: 1024px) and (min-height: 600px)'
 
 const SUGGESTIONS = [
   '¿Cuánto vendí hoy?',
@@ -19,6 +21,9 @@ const TOOL_LABEL = {
   productos_con_stock_bajo: 'Stock bajo',
   consultar_stock: 'Consulta de stock',
   productos_mas_vendidos: 'Más vendidos',
+  listar_productos: 'Catálogo',
+  ventas_del_periodo: 'Ventas por fecha',
+  ayuda_del_sistema: 'Guía del sistema',
 }
 
 
@@ -78,7 +83,9 @@ export default function JarvisChat() {
   const voice = useVoice({ onFinal: (spoken) => send(spoken, { byVoice: true }) })
 
   useEffect(() => {
-    // Mantiene a la vista el escenario de respuesta, sin saltar si ya se ve
+    // Mantiene a la vista el escenario de respuesta, sin saltar si ya se ve. En escritorio la pantalla es fija
+    // (la respuesta va al lado del núcleo), así que no se desplaza nada.
+    if (window.matchMedia(FIXED_LAYOUT).matches) return
     if (messages.length > 0 || pending || error) {
       stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
     }
@@ -185,8 +192,8 @@ export default function JarvisChat() {
         </h2>
         {empty && (
           <p className={styles.help}>
-            Responde con los datos reales de la tienda: ventas de hoy, stock y lo más vendido. Solo consulta, nunca
-            cambia nada.
+            Responde con los datos reales de la tienda: ventas de hoy, catálogo, stock y lo más vendido. Solo
+            consulta, nunca cambia nada.
           </p>
         )}
       </div>

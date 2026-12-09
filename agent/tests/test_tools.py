@@ -109,7 +109,78 @@ def test_solo_lectura(backend):
     run(tools.productos_con_stock_bajo)
     run(tools.consultar_stock, {"nombre": "x"})
     run(tools.productos_mas_vendidos)
+    run(tools.listar_productos)
+    run(tools.ventas_del_periodo)
     assert all(r.method == "GET" for r in requests)
     assert [t.name for t in tools.TOOLS] == [
         "ventas_del_dia", "productos_con_stock_bajo", "consultar_stock", "productos_mas_vendidos",
+        "listar_productos", "ventas_del_periodo", "ayuda_del_sistema",
     ]
+
+
+CATALOGO = [GASEOSA, *LOW_STOCK]
+
+
+def test_listar_productos(backend):
+    requests = backend(ok(CATALOGO))
+    assert run(tools.listar_productos) == CATALOGO
+    assert len(requests) == 1
+    assert requests[0].method == "GET"
+    assert requests[0].url.path == "/api/products"
+    assert "name" not in requests[0].url.params
+
+
+def test_listar_productos_por_categoria_sin_tildes_ni_mayusculas(backend):
+    backend(ok(CATALOGO))
+    assert run(tools.listar_productos, {"categoria": "SNACKS"}) == LOW_STOCK
+    backend(ok([{**GASEOSA, "category": "Lácteos"}]))
+    assert len(run(tools.listar_productos, {"categoria": "lacteos"})) == 1
+
+
+def test_listar_productos_categoria_inexistente(backend):
+    backend(ok(CATALOGO))
+    assert run(tools.listar_productos, {"categoria": "Ferretería"}) == []
+
+
+VENTAS = [
+    {"id": 7, "created_at": "2026-12-08T10:00:00-05:00", "total": 5000, "payment_method": "efectivo",
+     "items": [{"product_id": 1, "product_name": "Gaseosa 400 ml", "quantity": 2, "unit_price": 2500, "subtotal": 5000}]},
+    {"id": 9, "created_at": "2026-12-08T18:00:00-05:00", "total": 3000, "payment_method": "tarjeta",
+     "items": [{"product_id": 5, "product_name": "Galletas", "quantity": 2, "unit_price": 1500, "subtotal": 3000}]},
+    {"id": 8, "created_at": "2026-12-08T12:00:00-05:00", "total": 1500, "payment_method": "efectivo",
+     "items": [{"product_id": 5, "product_name": "Galletas", "quantity": 1, "unit_price": 1500, "subtotal": 1500}]},
+]
+
+
+def test_ventas_del_periodo_resumen_y_orden(backend):
+    requests = backend(ok(VENTAS))
+    r = run(tools.ventas_del_periodo, {"desde": "2026-12-08", "hasta": "2026-12-08"})
+    assert requests[0].url.path == "/api/sales"
+    assert dict(requests[0].url.params) == {"from": "2026-12-08", "to": "2026-12-08"}
+    assert r["numero_de_ventas"] == 3
+    assert r["total"] == 9500
+    assert r["total_por_metodo_de_pago"] == {"efectivo": 6500, "tarjeta": 3000}
+    assert [v["id"] for v in r["ventas"]] == [9, 8, 7]
+    assert "nota" not in r
+
+
+def test_ventas_del_periodo_sin_fechas_y_limite(backend):
+    muchas = [{"id": i, "created_at": "", "total": 100, "payment_method": "efectivo", "items": []} for i in range(1, 26)]
+    requests = backend(ok(muchas))
+    r = run(tools.ventas_del_periodo)
+    assert "from" not in requests[0].url.params
+    assert r["numero_de_ventas"] == 25 and r["total"] == 2500
+    assert len(r["ventas"]) == 20 and r["ventas"][0]["id"] == 25
+    assert "20" in r["nota"]
+
+
+def test_ventas_del_periodo_fecha_invalida(backend):
+    backend(lambda request: httpx.Response(422, json={"detail": DETAIL}))
+    assert run(tools.ventas_del_periodo, {"desde": "ayer"}) == {"error": DETAIL}
+
+
+def test_ayuda_del_sistema_no_consulta_backend(backend):
+    requests = backend(ok({}))
+    texto = run(tools.ayuda_del_sistema)
+    assert requests == []
+    assert "Vender" in texto and "Inventario" in texto and "stock mínimo" in texto

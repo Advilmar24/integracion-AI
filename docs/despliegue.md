@@ -49,7 +49,13 @@ Desde la raíz del proyecto, con Docker abierto:
 ```powershell
 $env:DB = Read-Host "DATABASE_PUBLIC_URL de Railway"; docker compose run --rm --no-deps -e DATABASE_URL=$env:DB seed; Remove-Item Env:DB
 ```
-Debe decir «Base de datos reiniciada: 6 productos y 9 ventas». (Alternativa con Java 21 y Maven:
+Debe decir «Base de datos reiniciada: 6 productos y 9 ventas».
+
+> **Lo que pasó el 2026-12-09:** (1) `DATABASE_PUBLIC_URL` no existe hasta activar Postgres → Settings → Networking →
+> **Add Public Access** y luego **Deploy** en la barra «Apply changes». (2) Copiada desde el panel sale la *plantilla*
+> `${{PGUSER}}...`; se obtiene el valor real sin verlo con
+> `((railway variable list --service Postgres --kv) | Where-Object { $_ -like DATABASE_PUBLIC_URL=* }) -replace ^DATABASE_PUBLIC_URL=, `.
+> (3) Si Docker no resuelve nombres, usar `docker run --rm --dns 8.8.8.8 -e DATABASE_URL=$env:DB pos-jarvis-seed java -jar /app/app.jar --seed --reset`. (Alternativa con Java 21 y Maven:
 `cd backend; mvn -q -DskipTests package`, poner `$env:DATABASE_URL` igual y `java -jar target\pos-backend.jar --seed --reset`.)
 
 Verificar (P01–P03): `curl.exe -i <URL_BACKEND>/api/products` → 401; con `-H "X-API-Key: <API_KEY>"` → 6 productos;
@@ -63,7 +69,7 @@ presentación (paso 5).
 railway add --service agent
 railway variable set BACKEND_URL=<URL_BACKEND> API_KEY=<API_KEY> --service agent
 railway variable set LLM_MODEL=google_genai:gemini-3.1-flash-lite GOOGLE_API_KEY=<clave de AI Studio> --service agent
-railway up ./agent --path-as-root --service agent
+railway up ./agent --path-as-root --service agent   # Railpack necesita agent/railpack.json (startCommand) porque main.py está en app/
 railway domain --service agent                 # anotar URL_AGENT
 curl.exe -i <URL_AGENT>/health                 # 200
 ```
@@ -112,15 +118,20 @@ falta la clave del modelo o `LLM_MODEL` mal escrito; «Jarvis no está disponibl
 
 | Componente | URL | Verificación |
 |---|---|---|
-| backend | _pendiente_ | `GET /health` → `{"status":"ok"}` |
-| agent | _pendiente_ | `GET /health` → `{"status":"ok"}` |
-| frontend | _pendiente_ | Pantalla «Mi Tienda POS» con los servicios «En línea» |
+| backend | https://backend-production-f7b7c811.up.railway.app | `GET /health` → `{"status":"ok"}` |
+| agent | https://agent-production-7a11fda3.up.railway.app | `GET /health` → `{"status":"ok"}` |
+| frontend | https://pos-jarvis.vercel.app | Pantalla «Mi Tienda POS» con los servicios «En línea» |
 
 ## Registro
 
 | Fecha | Spec | Componente | Comando | Resultado |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-09 | 001–008 | Postgres | `railway init --name pos-jarvis` · `railway add --database postgres` | Online |
+| 2026-12-09 | 001–008 | backend | `railway up ./backend --path-as-root --service backend` · `railway domain` | Deploy complete; `/health` 200 |
+| 2026-12-09 | 001–008 | Postgres | Seed con la imagen `pos-jarvis-seed` (`docker run --dns 8.8.8.8`) contra `DATABASE_PUBLIC_URL` | 6 productos y 9 ventas cargados |
+| 2026-12-09 | 005–006 | agent | `railway up ./agent --path-as-root --service agent` (con `agent/railpack.json`) · `railway domain` | Deploy complete; `/health` 200; `/chat` sin clave 401 |
+| 2026-12-09 | 002–007 | frontend | `vercel link` · `vercel env add` ×2 · `vercel --prod` | Ready; `/` y `/jarvis` 200 |
+| 2026-12-09 | — | backend, agent | `railway variable set CORS_ORIGINS=https://pos-jarvis.vercel.app` | Preflight 200 con el origen de Vercel; login y Jarvis responden |
 
 ## Capturas
 

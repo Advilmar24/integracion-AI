@@ -837,6 +837,114 @@
   }
 }
 
+/*
+ * Escritorio: la pantalla queda fija, sin scroll. El núcleo se queda quieto en el centro, la respuesta aparece a su
+ * izquierda y las sugerencias o el historial a su derecha; la barra de escribir va abajo, a todo lo ancho.
+ * Las columnas laterales miden lo mismo, así que el núcleo no se mueve cuando llega una respuesta.
+ */
+@media (min-width: 1024px) and (min-height: 600px) {
+  .chat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'stage hero side'
+      'dock dock dock';
+    align-items: center;
+    column-gap: clamp(20px, 3vw, 48px);
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .hero {
+    grid-area: hero;
+    width: auto;
+    gap: 12px;
+  }
+
+  /* El núcleo se ajusta a la altura disponible para que todo quepa sin scroll */
+  .coreWrap > * {
+    --side: min(520px, 30vw, calc(100dvh - 430px));
+  }
+
+  .coreWrap {
+    margin: 4px 0 6px;
+  }
+
+  .help {
+    max-width: 380px;
+    font-size: 0.9rem;
+  }
+
+  /* Respuesta a la izquierda del núcleo, alineada hacia él */
+  .stage {
+    grid-area: stage;
+    justify-self: end;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 470px;
+    max-height: 100%;
+    margin: 0;
+    overflow-y: auto;
+    text-align: left;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 138, 26, 0.35) transparent;
+  }
+
+  .stageTurn {
+    align-items: flex-start;
+    padding: 4px 0;
+  }
+
+  .spoken {
+    font-size: clamp(1.05rem, 1.25vw, 1.3rem);
+  }
+
+  .stage .tools,
+  .stage .answerActions {
+    justify-content: flex-start;
+  }
+
+  .stage .errorBox {
+    align-self: stretch;
+  }
+
+  /* Sugerencias e historial a la derecha */
+  .suggestions,
+  .history {
+    grid-area: side;
+    justify-self: start;
+    max-width: 340px;
+    margin: 0;
+  }
+
+  .suggestions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .history {
+    max-height: 100%;
+    overflow-y: auto;
+    text-align: left;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 138, 26, 0.35) transparent;
+  }
+
+  .history .question,
+  .history .answer {
+    max-width: 100%;
+  }
+
+  .dock {
+    grid-area: dock;
+    justify-self: center;
+    position: static;
+    padding-top: 10px;
+  }
+}
+
 @media (max-width: 700px) {
   .chat {
     min-height: auto;

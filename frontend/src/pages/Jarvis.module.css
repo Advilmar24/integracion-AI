@@ -251,3 +251,21 @@
     font-size: 0.98rem;
   }
 }
+
+/* Escritorio: la pantalla Jarvis ocupa justo el alto de la ventana y no hace scroll */
+@media (min-width: 1024px) and (min-height: 600px) {
+  :global(html):has(.space),
+  :global(body):has(.space) {
+    overflow: hidden;
+  }
+
+  /* Sin el margen inferior del layout, el contenido mide menos que la ventana y no queda nada que desplazar */
+  :global(main):has(.page) {
+    padding-bottom: 0;
+  }
+
+  .page {
+    height: calc(100dvh - var(--jarvis-top, 134px));
+    gap: 12px;
+  }
+}

@@ -209,15 +209,19 @@ cifras, productos y consultas usadas.
 - **FR-001**: El sistema MUST ofrecer un chat en la pantalla de Jarvis con el campo «Escribe tu pregunta...» y el botón
   «Enviar», que muestra la pregunta, la respuesta y, debajo de cada respuesta, la consulta o consultas usadas con el
   formato «Herramienta: nombre» (RF10).
-- **FR-002**: El asistente MUST responder usando solo estas cuatro consultas de solo lectura, con los nombres, datos
+- **FR-002**: El asistente MUST responder usando solo estas siete consultas de solo lectura (catálogo, ventas por fecha y
+  ayuda del sistema se agregaron el 2026-12-09; ver «Ampliación»), con los nombres, datos
   de entrada y preguntas de ejemplo de `references/agente.md`: ventas del día (`ventas_del_dia`), productos con stock
   bajo (`productos_con_stock_bajo`), stock de un producto por nombre (`consultar_stock`) y más vendidos con fecha
-  inicial, fecha final y límite (`productos_mas_vendidos`).
+  inicial, fecha final y límite (`productos_mas_vendidos`), y el catálogo de productos activos con categoría, precio
+  y stock, filtrable por categoría (`listar_productos`); las ventas de un día o rango con su detalle
+  (`ventas_del_periodo`), y la guía de uso del sistema (`ayuda_del_sistema`).
 - **FR-003**: Toda cifra o nombre de producto de una respuesta MUST provenir de una consulta hecha en esa misma
   pregunta; el asistente MUST NOT calcular, estimar ni inventar cifras ni productos.
 - **FR-004**: El asistente MUST obtener los datos exclusivamente a través del sistema (la API del backend), nunca
   directamente de la base de datos, y MUST NOT poder crear, modificar ni desactivar productos ni registrar ventas.
-- **FR-005**: Las respuestas MUST estar en español, en máximo dos frases, con valores en pesos colombianos con formato
+- **FR-005**: Las respuestas MUST estar en español, con tono profesional y cordial, en máximo cuatro frases (antes dos;
+  cambio del 2026-12-09), con valores en pesos colombianos con formato
   colombiano (por ejemplo $86.400).
 - **FR-006**: Ante preguntas ajenas a ventas e inventario de la tienda, o que piden datos que ninguna consulta ofrece,
   el asistente MUST decirlo con claridad y aclarar su alcance (P12).
@@ -282,3 +286,22 @@ cifras, productos y consultas usadas.
   consultas exactas.
 - No hay memoria de conversación, historial guardado, ni respuestas por voz (la voz es la spec 007, opcional).
 - Solo hay una clave de administrador; no hay usuarios ni roles.
+
+## Ampliación (2026-12-09, después del despliegue)
+
+Pedido por la persona al probar Jarvis en producción: preguntas como «¿qué productos he creado?», «¿qué categorías
+hay?» o «¿cuánto cuesta cada bebida?» no tenían consulta y Jarvis respondía que no tenía acceso.
+
+- Se agrega la consulta `listar_productos(categoria="")`, que lee `GET /api/products` (ruta que ya existía, sin
+  cambios en el backend) y devuelve los productos activos ordenados por id. Sigue siendo solo lectura (FR-004).
+- No existe fecha de creación de productos: para «los últimos creados» se usan los de id más alto y se dice así.
+- Las respuestas pasan de máximo dos a máximo cuatro frases, con tono profesional; al enumerar productos se nombran
+  en una sola frase, separados por comas, sin listas con viñetas.
+- Segunda ampliación (mismo día): `ventas_del_periodo(desde, hasta)` lee `GET /api/sales` (ruta existente) y devuelve
+  las ventas de ese rango con sus productos. El número de ventas, el total y el total por método de pago los suma el
+  **código de la herramienta** a partir de los totales que ya calculó el backend; el modelo de lenguaje sigue sin hacer
+  cuentas (FR-003). Se devuelven como máximo las 20 ventas más recientes del rango, avisándolo.
+- `ayuda_del_sistema()` devuelve un texto fijo que explica las pantallas (Vender, Inventario, Jarvis), las reglas
+  (stock bajo, productos que se desactivan, venta todo o nada) y la tecnología del proyecto, para preguntas sobre el
+  programa. No consulta datos.
+

@@ -9,7 +9,7 @@ Trabajo del SENA en parejas. **Entrega única: miércoles 9 de diciembre de 2026
 ## Stack
 - `backend/`: Java 21, Spring Boot 4.2 (Web MVC + JdbcTemplate), PostgreSQL, Maven. Puerto local 8000. Railway
   (Dockerfile). Spec 008; el FastAPI anterior queda como referencia del contrato en `referencia/backend-fastapi/`.
-- `agent/`: Python 3.12, FastAPI + LangChain (`create_agent`), 4 herramientas de solo lectura. Puerto 8001. Railway.
+- `agent/`: Python 3.12, FastAPI + LangChain (`create_agent`), 7 herramientas de solo lectura. Puerto 8001. Railway.
 - `frontend/`: React + Vite + React Router + CSS Modules, `fetch`. Puerto 5173. Vercel.
 - `worker/`: Cloudflare Worker en TypeScript (`notifier`) que envía correos con Resend. Wrangler.
 - SDD con GitHub Spec Kit: carpeta `specs/NNN-nombre/` y constitution en `.specify/memory/constitution.md`.

@@ -15,5 +15,6 @@ def test_prompt_contiene_reglas():
     text = build_prompt(datetime(2026, 12, 9, 3, 0, tzinfo=timezone.utc))
     assert "Fecha de hoy: martes 2026-12-08." in text
     assert "nunca inventes datos" in text
-    assert "máximo dos frases" in text
+    assert "máximo cuatro frases" in text
+    assert "listar_productos" in text
     assert "$86.400" in text

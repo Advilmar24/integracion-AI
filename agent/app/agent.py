@@ -11,11 +11,11 @@ from app.prompt import build_prompt
 from app.tools import TOOLS
 
 logger = logging.getLogger(__name__)
-TOTAL_TIMEOUT_S = 25  # menor que CHAT_TIMEOUT_MS del frontend (30 s)
+TOTAL_TIMEOUT_S = 28  # menor que CHAT_TIMEOUT_MS del frontend (30 s)
 RECURSION_LIMIT = 10
 # Cada llamada al LLM tiene un límite total y se reintenta una vez (sin él, una llamada colgada esperaba >60 s):
-# una respuesta normal de Gemini tarda 0,5-4 s.
-LLM_ATTEMPT_TIMEOUT_S = 8
+# una respuesta normal de Gemini tarda 0,5-4 s, pero el 2026-12-09 en producción llegó a 6-8 s con herramientas.
+LLM_ATTEMPT_TIMEOUT_S = 12
 LLM_ATTEMPTS = 2
 LLM_MAX_RETRIES = 2  # reintentos del SDK ante 429/503 (Gemini: 2 intentos en total; por defecto eran 6)
 _models: dict = {}  # un modelo (y su cliente HTTP) por "proveedor:modelo", reutilizado entre peticiones
