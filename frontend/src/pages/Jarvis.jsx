@@ -1,7 +1,6 @@
 import { createPortal } from 'react-dom'
 import { getSummaryToday } from '../api/client'
 import JarvisChat from '../components/JarvisChat'
-import SendSummaryButton from '../components/SendSummaryButton'
 import { ErrorBox } from '../components/StatusMessage'
 import { formatCOP } from '../format'
 import { useApi } from '../hooks/useApi'
@@ -57,9 +56,6 @@ export default function Jarvis() {
             value={data?.low_stock_count ?? null}
             tone={data?.low_stock_count ? styles.warn : ''}
           />
-        </div>
-        <div className={`${styles.summaryAction} rise`} style={{ '--i': 4 }}>
-          <SendSummaryButton />
         </div>
       </section>
       {error && <ErrorBox message={error.message} onRetry={reload} />}
