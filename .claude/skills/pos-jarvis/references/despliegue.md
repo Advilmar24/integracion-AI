@@ -2,7 +2,7 @@
 
 ## Herramientas
 Cuentas: GitHub, Railway, Vercel, Cloudflare, Resend, Google AI Studio (y platform.claude.com si se usa Claude).
-Local: Python 3.12, uv, Node.js LTS, Git, Docker (PostgreSQL).
+Local: Java 21 (Temurin) y Maven 3.9 (backend), Python 3.12 y uv (agente), Node.js LTS, Git, Docker (PostgreSQL).
 
 ## Variables
 | Componente | Variable | Contenido |
@@ -23,16 +23,15 @@ Local: Python 3.12, uv, Node.js LTS, Git, Docker (PostgreSQL).
 | frontend | `VITE_API_URL` | URL del backend |
 | frontend | `VITE_AGENT_URL` | URL del agente |
 
-Railway entrega `postgresql://...`; para psycopg 3:
-`url = os.environ["DATABASE_URL"].replace("postgresql://", "postgresql+psycopg://", 1)`
+Railway entrega `postgresql://usuario:clave@host:puerto/base`; el backend Spring la convierte a JDBC en `DatabaseUrl`
+(spec 008). Spring lee `backend/.env` con `spring.config.import`; las variables del sistema ganan.
 
 ## Local (PowerShell, una terminal por componente)
 ```
 docker run --name pos-db -e POSTGRES_PASSWORD=pos -e POSTGRES_DB=pos -p 5432:5432 -d postgres
 # backend/.env → DATABASE_URL=postgresql://postgres:pos@localhost:5432/pos
-cd backend ; uv venv --python 3.12 ; .venv\Scripts\Activate.ps1
-uv pip install -r requirements.txt ; python seed.py --reset
-uvicorn app.main:app --reload --port 8000
+cd backend ; mvn -q -DskipTests package
+java -jar target\pos-backend.jar --seed --reset ; java -jar target\pos-backend.jar   # puerto 8000
 
 cd agent ; uv venv --python 3.12 ; .venv\Scripts\Activate.ps1
 uv pip install -r requirements.txt
@@ -42,14 +41,20 @@ cd worker ; npm install ; npx wrangler dev        # secretos locales en .dev.var
 cd frontend ; npm install ; npm run dev           # http://localhost:5173
 ```
 Local: `BACKEND_URL=http://localhost:8000` en agent; `VITE_API_URL=http://localhost:8000` y
-`VITE_AGENT_URL=http://localhost:8001` en frontend. `load_dotenv()` no pisa variables ya definidas.
+`VITE_AGENT_URL=http://localhost:8001` en frontend. `load_dotenv()` (agente) y Spring (backend) no pisan variables
+ya definidas.
 
 ## Despliegue (el orden importa; desde la raíz salvo donde se indique)
 **Verificar cada comando con `--help` antes de usarlo: la sintaxis de las CLI cambia entre versiones.**
 
-`backend/railway.json` y `agent/railway.json`:
+`agent/railway.json`:
 ```json
 { "deploy": { "startCommand": "uvicorn app.main:app --host 0.0.0.0 --port $PORT" } }
+```
+`backend/railway.json` (spec 008; construye con `backend/Dockerfile`, Spring lee `PORT`):
+```json
+{ "build": { "builder": "DOCKERFILE", "dockerfilePath": "Dockerfile" },
+  "deploy": { "healthcheckPath": "/health", "restartPolicyType": "ON_FAILURE" } }
 ```
 ```
 npm install -g @railway/cli vercel
@@ -99,13 +104,14 @@ Paso 5. CORS y datos
 railway variable set CORS_ORIGINS=<URL_WEB> --service backend
 railway variable set CORS_ORIGINS=<URL_WEB> --service agent
 # desde backend/, con la DATABASE_PUBLIC_URL del servicio Postgres:
-$env:DATABASE_URL="<DATABASE_PUBLIC_URL>" ; python seed.py --reset
+mvn -q -DskipTests package
+$env:DATABASE_URL="<DATABASE_PUBLIC_URL>" ; java -jar target\pos-backend.jar --seed --reset ; Remove-Item Env:DATABASE_URL
 ```
 Verificación: `/health` de backend y agent responden ok; la web permite ingresar y vender; llega el correo; Jarvis
 responde con las cifras correctas. Registrar comandos, fecha, URL y capturas en `docs/despliegue.md`, sin claves.
 
 ## Día de la presentación
-- [ ] `seed.py --reset` contra producción.
+- [ ] `java -jar target\pos-backend.jar --seed --reset` contra producción.
 - [ ] Abrir las URL de salud para despertar los servicios (10 min antes).
 - [ ] Ingresar y probar una pregunta (sin registrar ventas).
 - [ ] Abrir la bandeja del correo.

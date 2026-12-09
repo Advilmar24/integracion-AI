@@ -11,6 +11,9 @@
 - **Falta:** desplegar todo (nada está desplegado), probar Jarvis con clave de IA real (P11–P13), probar el correo real
   con Resend (P09–P10), P01–P14 en producción y la revisión formal del otro integrante (T001 de 002, 004, 005 y 006).
 - **007 (voz):** opcional; no se hará antes de la entrega.
+- **008 (backend en Spring Boot):** el enunciado real exige Spring Boot (E1). Rama `008-backend-springboot`; spec,
+  plan y tareas redactados por el `arquitecto` el 2026-12-08, **pendientes de aprobación** (T001). Constitution 1.1.0
+  propuesta. El FastAPI pasa a `referencia/backend-fastapi/`; contrato HTTP idéntico verificado por `contract-tests/`.
 
 ## Cronograma (arranque desde cero el domingo 6 de diciembre de 2026)
 | Día | Meta al cierre | Resultado |
@@ -50,6 +53,8 @@
     IA (falta `GOOGLE_API_KEY`), correo real (falta cuenta de Resend), `wrangler dev`.
 
 ## Siguiente
+0. **Spec 008 primero** (hoy, 2026-12-08): la persona aprueba T001; ORQ hace T002; programador 1 Fase 0 → pista A;
+   programador 2 pista C (contrato contra FastAPI) → pista B; cierre T031–T036. Luego se despliega con el jar.
 1. La persona: commit de esta rama, pull request y que el otro integrante revise (T001 de 002, 004, 005 y 006).
 2. Cuentas (Railway, Vercel, Cloudflare, Resend, Google AI Studio), CLI instaladas, `login` y los dos secretos.
 3. Desplegar **siguiendo `docs/despliegue.md`** (agente `desplegador`): backend + PostgreSQL → worker → agent →
@@ -91,6 +96,18 @@
   - 006-i Prompt de `references/agente.md` más dos líneas (solo consultar; formato `$86.400`).
   - 006-j Parámetros sin `Optional` (texto vacío = no enviar); `consultar_stock` con nombre vacío no llama al backend.
   - 006-k Chat en `JarvisChat.jsx` y `api/agent.js`; en `Jarvis.jsx` solo un `import` y una línea.
+
+- **008** (propuestas por el arquitecto el 2026-12-08, pendientes de la persona; detalle en su `plan.md`):
+  - 008-a Spring Boot 4.2.0, Java 21, Maven 3.9.15; webmvc + jdbc + postgresql; sin JPA ni Bean Validation.
+  - 008-b `NamedParameterJdbcTemplate` con el SQL del original (UPDATE condicional con RETURNING).
+  - 008-c `git mv backend referencia/backend-fastapi`; Spring en `backend/`.
+  - 008-d Validación manual sobre `JsonNode` para copiar los 422 de Pydantic (orden y estrictez).
+  - 008-e/f `ApiException` + advice; clave en `HandlerInterceptor` (401 antes que 422); CORS con `CorsFilter`.
+  - 008-g/h Un solo reloj (`Clock` + `Dates`); notificador con `HttpClient` en un hilo, después del commit, 5 s.
+  - 008-i/j `schema.sql` al arrancar; mismas variables; `DATABASE_URL` → JDBC; sin ella no arranca.
+  - 008-k/l Seed `java -jar target/pos-backend.jar --seed --reset`; Railway con `Dockerfile` + `railway.json`.
+  - 008-m/n `contract-tests/` (caja negra, base `pos_contract`) + JUnit; pista B en `target-b` y `pos_b_test`.
+  - 008-o Diferencias aceptadas fuera del contrato consumido (CORS de origen no permitido, id fuera de rango).
 
 ## Avisos técnicos
 - PostgreSQL local: en este equipo `pos-db` usa el puerto 5433 (el 5432 lo ocupa un PostgreSQL de Windows).

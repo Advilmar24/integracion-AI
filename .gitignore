@@ -22,3 +22,7 @@ Thumbs.db
 
 # Configuración personal de Claude Code
 .claude/settings.local.json
+
+# Java
+target/
+target-b/
