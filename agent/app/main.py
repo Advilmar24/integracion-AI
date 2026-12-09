@@ -1,4 +1,5 @@
 """Aplicación FastAPI del agente Jarvis: salud y chat."""
+from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -26,7 +27,13 @@ class ChatOut(BaseModel):
     tools_used: list[str]
 
 
-app = FastAPI(title="POS con Jarvis - agente")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    jarvis.warm_up()
+    yield
+
+
+app = FastAPI(title="POS con Jarvis - agente", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

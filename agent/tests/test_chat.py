@@ -183,3 +183,30 @@ def test_cors():
     assert r.headers["access-control-allow-origin"] == origin
     r = client.options("/chat", headers={**headers, "Origin": "http://otro.test"})
     assert "access-control-allow-origin" not in r.headers
+
+
+class SlowFake(ToolFake):
+    slow_calls: int = 1
+
+    async def _agenerate(self, *args, **kwargs):
+        if self.slow_calls > 0:
+            self.slow_calls -= 1
+            await asyncio.sleep(1)
+        return await super()._agenerate(*args, **kwargs)
+
+
+def test_reintenta_llm_lento(monkeypatch, backend):
+    backend(lambda r: httpx.Response(200, json=SUMMARY))
+    monkeypatch.setattr(agent_module, "LLM_ATTEMPT_TIMEOUT_S", 0.2)
+    model = SlowFake(messages=iter([call("ventas_del_dia"), AIMessage("Hoy llevas $86.400.")]))
+    monkeypatch.setattr(agent_module, "build_model", lambda: model)
+    r = post()
+    assert r.status_code == 200
+    assert r.json()["answer"] == "Hoy llevas $86.400."
+
+
+def test_503_llm_siempre_lento(monkeypatch):
+    monkeypatch.setattr(agent_module, "LLM_ATTEMPT_TIMEOUT_S", 0.2)
+    model = SlowFake(messages=iter([AIMessage("x"), AIMessage("y")]), slow_calls=5)
+    monkeypatch.setattr(agent_module, "build_model", lambda: model)
+    assert post().status_code == 503

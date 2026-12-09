@@ -1,0 +1,35 @@
+.root {
+  --side: min(var(--size, 300px), 88vw, 64vh);
+  position: relative;
+  width: var(--side);
+  height: var(--side);
+  flex: none;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+/* El canvas sobresale de la caja (-35%) para rayos, ondas y partículas. */
+.canvas {
+  position: absolute;
+  inset: -35%;
+  width: 170%;
+  height: 170%;
+  display: block;
+  transition: filter 0.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Frame estático: solo cambia el brillo según el estado. */
+  .root[data-state='idle'] .canvas {
+    filter: brightness(1);
+  }
+  .root[data-state='listening'] .canvas {
+    filter: brightness(1.2) saturate(1.1);
+  }
+  .root[data-state='thinking'] .canvas {
+    filter: brightness(1.12) contrast(1.08);
+  }
+  .root[data-state='speaking'] .canvas {
+    filter: brightness(1.35) saturate(1.15);
+  }
+}

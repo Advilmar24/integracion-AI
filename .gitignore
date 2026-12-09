@@ -26,3 +26,9 @@ Thumbs.db
 # Java
 target/
 target-b/
+
+# Archivos de trabajo de la skill de diseño
+.taste-skill/
+
+# Muestras de voz generadas localmente
+muestras-voz/

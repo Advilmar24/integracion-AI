@@ -1,0 +1,88 @@
+# POS con Jarvis completo en local con Docker (no afecta el despliegue en Railway, Vercel ni Cloudflare).
+#   1. Copia .env.example a .env (en esta carpeta) y completa los valores.
+#   2. docker compose up -d --build                      → base, backend, agente y frontend
+#      docker compose --profile correo up -d --build     → además el Worker de correos
+#   3. docker compose run --rm seed                      → 6 productos y 9 ventas de hoy ($86.400)
+#   4. Abre http://localhost:5173
+name: pos-jarvis
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: pos
+      POSTGRES_DB: pos
+    ports:
+      - "5434:5432"   # 5434 para no chocar con otros PostgreSQL del equipo
+    volumes:
+      - pos-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://postgres:pos@db:5432/pos
+      API_KEY: ${API_KEY:?Falta API_KEY en .env}
+      CORS_ORIGINS: http://localhost:5173
+      NOTIFIER_URL: ${NOTIFIER_URL:-}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  seed:
+    build: ./backend
+    profiles: ["herramientas"]
+    command: ["java", "-jar", "/app/app.jar", "--seed", "--reset"]
+    environment:
+      DATABASE_URL: postgresql://postgres:pos@db:5432/pos
+      API_KEY: ${API_KEY:?Falta API_KEY en .env}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  agent:
+    build:
+      context: ./agent
+      dockerfile: ../docker/agent.Dockerfile
+    environment:
+      BACKEND_URL: http://backend:8000
+      API_KEY: ${API_KEY:?Falta API_KEY en .env}
+      LLM_MODEL: ${LLM_MODEL:-google_genai:gemini-3.1-flash-lite}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CORS_ORIGINS: http://localhost:5173
+    ports:
+      - "8001:8001"
+    depends_on:
+      - backend
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../docker/frontend.Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+      - agent
+
+  worker:
+    build:
+      context: ./worker
+      dockerfile: ../docker/worker.Dockerfile
+    profiles: ["correo"]
+    environment:
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      NOTIFY_TO: ${NOTIFY_TO:-}
+    ports:
+      - "8787:8787"
+
+volumes:
+  pos-data:

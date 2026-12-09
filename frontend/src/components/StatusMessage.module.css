@@ -1,32 +1,63 @@
-.loading,
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  margin: 24px 0;
+}
+
+.loading::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+
 .empty {
-  font-size: 1.2rem;
-  color: #4a5568;
-  margin: 1rem 0;
+  color: var(--muted);
+  margin: 24px 0;
+  padding: 28px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--glass-edge);
+  text-align: center;
+  animation: rise var(--slow) var(--ease-out) both;
 }
 
 .error {
-  background: #fdecee;
-  border: 2px solid #b00020;
-  border-radius: 8px;
-  padding: 1rem;
-  margin: 1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 16px 0;
+  padding: 14px 16px 14px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--negative-soft);
+  border: 1px solid rgba(255, 107, 107, 0.28);
+  animation:
+    rise var(--mid) var(--ease-out) both,
+    shake 420ms 120ms ease both;
 }
 
 .errorText {
-  margin: 0 0 0.75rem;
-  font-size: 1.2rem;
-  color: #b00020;
-  font-weight: 600;
+  color: #ffc9c9;
+  font-weight: 500;
+}
+
+.error button {
+  min-height: 36px;
+  flex-shrink: 0;
 }
 
 .notice {
-  background: #e6f4ea;
-  border: 2px solid #146c2e;
-  border-radius: 8px;
-  padding: 1rem;
-  margin: 1rem 0;
-  font-size: 1.2rem;
-  color: #146c2e;
-  font-weight: 600;
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--positive-soft);
+  border: 1px solid rgba(127, 217, 154, 0.28);
+  color: #d4f5de;
+  font-weight: 500;
+  animation: rise var(--mid) var(--ease-spring) both;
 }

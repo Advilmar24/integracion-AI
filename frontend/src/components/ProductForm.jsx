@@ -11,7 +11,13 @@ export default function ProductForm({ initial, onSaved, onCancel }) {
   const [stock, setStock] = useState(initial ? String(initial.stock) : '')
   const [minStock, setMinStock] = useState(initial ? String(initial.min_stock) : '5')
   const [error, setError] = useState(null)
+  const [attempt, setAttempt] = useState(0)
   const [saving, setSaving] = useState(false)
+
+  function fail(message) {
+    setError(message)
+    setAttempt((n) => n + 1)
+  }
 
   function validate() {
     if (!name.trim()) return 'Nombre es obligatorio'
@@ -32,7 +38,7 @@ export default function ProductForm({ initial, onSaved, onCancel }) {
     if (saving) return
     const problem = validate()
     if (problem) {
-      setError(problem)
+      fail(problem)
       return
     }
     const data = {
@@ -48,52 +54,68 @@ export default function ProductForm({ initial, onSaved, onCancel }) {
       const saved = initial ? await updateProduct(initial.id, data) : await createProduct(data)
       onSaved(saved)
     } catch (err) {
-      setError(err.message)
+      fail(err.message)
       setSaving(false)
     }
   }
 
+  const fields = [
+    { id: 'pf-name', label: 'Nombre', value: name, set: setName, wide: true },
+    { id: 'pf-category', label: 'Categoría', value: category, set: setCategory, wide: true },
+    { id: 'pf-price', label: 'Precio (COP)', value: price, set: setPrice, numeric: true },
+    { id: 'pf-stock', label: 'Stock', value: stock, set: setStock, numeric: true },
+    { id: 'pf-min', label: 'Stock mínimo', value: minStock, set: setMinStock, numeric: true, hint: 'Avisa cuando el stock llega a este número' },
+  ]
+
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
-      <h2 className={styles.title}>{initial ? `Editar «${initial.name}»` : 'Nuevo producto'}</h2>
-      <div className={styles.fields}>
-        <label className={styles.field}>
-          Nombre
-          <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
-        </label>
-        <label className={styles.field}>
-          Categoría
-          <input type="text" value={category} onChange={(e) => setCategory(e.target.value)} />
-        </label>
-        <label className={styles.field}>
-          Precio
-          <input type="text" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value)} />
-        </label>
-        <label className={styles.field}>
-          Stock
-          <input type="text" inputMode="numeric" value={stock} onChange={(e) => setStock(e.target.value)} />
-        </label>
-        <label className={styles.field}>
-          Stock mínimo
-          <input
-            type="text"
-            inputMode="numeric"
-            value={minStock}
-            onChange={(e) => setMinStock(e.target.value)}
-          />
-        </label>
+    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      <div className={styles.head}>
+        <h2 className={styles.title}>{initial ? `Editar «${initial.name}»` : 'Nuevo producto'}</h2>
+        <button type="button" className={styles.close} aria-label="Cerrar" onClick={onCancel}>
+          ×
+        </button>
       </div>
+
+      <div className={styles.fields}>
+        {fields.map((f, i) => (
+          <div key={f.id} className={`${styles.field} ${f.wide ? styles.wide : ''} rise`} style={{ '--i': i + 1 }}>
+            <label htmlFor={f.id}>{f.label}</label>
+            <input
+              id={f.id}
+              type="text"
+              inputMode={f.numeric ? 'numeric' : undefined}
+              value={f.value}
+              aria-describedby={f.hint ? `${f.id}-hint` : undefined}
+              onChange={(e) => f.set(e.target.value)}
+            />
+            {f.hint && (
+              <small id={`${f.id}-hint`} className={styles.hint}>
+                {f.hint}
+              </small>
+            )}
+          </div>
+        ))}
+      </div>
+
       {error && (
-        <p className={styles.error} role="alert">
+        <p key={attempt} className={styles.error} role="alert">
           {error}
         </p>
       )}
+
       <div className={styles.actions}>
-        <button type="submit" disabled={saving}>
-          {saving ? 'Guardando...' : 'Guardar'}
-        </button>
-        <button type="button" className={styles.cancel} onClick={onCancel}>
+        <button type="button" className="ghost" onClick={onCancel}>
           Cancelar
+        </button>
+        <button type="submit" disabled={saving}>
+          {saving ? (
+            <>
+              <span className="spinner" aria-hidden="true" />
+              Guardando...
+            </>
+          ) : (
+            'Guardar'
+          )}
         </button>
       </div>
     </form>

@@ -1,37 +1,257 @@
+/* Pantalla Jarvis: frente a un reactor en el espacio */
+
+/* Mientras esta página está montada, el fondo global pasa a negro puro y se apagan las luces ambientales */
+:global(body):has(.space) {
+  --ground: #030202;
+  background: #030202;
+}
+
+:global(body):has(.space)::before,
+:global(body):has(.space)::after {
+  display: none;
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- Fondo inmersivo ---------- */
+.space {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #030202;
+}
+
+.space > span {
+  position: absolute;
+  inset: 0;
+}
+
+/* Estrellas cercanas: pocas, algo más brillantes, algunas cálidas */
+.stars {
+  background-image:
+    radial-gradient(1.4px 1.4px at 20px 30px, rgba(255, 244, 230, 0.9), transparent 70%),
+    radial-gradient(1px 1px at 140px 90px, rgba(255, 255, 255, 0.75), transparent 70%),
+    radial-gradient(1.6px 1.6px at 260px 210px, rgba(255, 210, 160, 0.85), transparent 70%),
+    radial-gradient(1px 1px at 330px 40px, rgba(255, 255, 255, 0.6), transparent 70%),
+    radial-gradient(1.2px 1.2px at 90px 260px, rgba(255, 236, 220, 0.7), transparent 70%),
+    radial-gradient(1px 1px at 200px 150px, rgba(255, 190, 120, 0.7), transparent 70%);
+  background-size:
+    360px 300px,
+    360px 300px,
+    360px 300px,
+    360px 300px,
+    360px 300px,
+    360px 300px;
+  opacity: 0.75;
+  animation:
+    drift-near 160s linear infinite,
+    twinkle 7s ease-in-out infinite alternate;
+}
+
+/* Estrellas lejanas: dos mallas finas que derivan más lento */
+.starsFar {
+  background-image:
+    radial-gradient(0.8px 0.8px at 10px 10px, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(0.8px 0.8px at 70px 120px, rgba(255, 236, 220, 0.45), transparent 70%),
+    radial-gradient(0.7px 0.7px at 150px 60px, rgba(255, 255, 255, 0.4), transparent 70%),
+    radial-gradient(0.6px 0.6px at 40px 40px, rgba(255, 255, 255, 0.35), transparent 70%),
+    radial-gradient(0.6px 0.6px at 95px 15px, rgba(255, 220, 190, 0.35), transparent 70%);
+  background-size:
+    180px 170px,
+    180px 170px,
+    180px 170px,
+    110px 120px,
+    110px 120px;
+  opacity: 0.7;
+  animation: drift-far 240s linear infinite;
+}
+
+@keyframes drift-near {
+  to {
+    background-position:
+      -360px 300px,
+      -360px 300px,
+      -360px 300px,
+      -360px 300px,
+      -360px 300px,
+      -360px 300px;
+  }
+}
+
+@keyframes drift-far {
+  to {
+    background-position:
+      -180px 170px,
+      -180px 170px,
+      -180px 170px,
+      -220px 240px,
+      -220px 240px;
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.5;
+  }
+}
+
+/* Nebulosa naranja/roja detrás del orbe que respira */
+.nebula {
+  background:
+    radial-gradient(ellipse 38% 34% at 50% 40%, rgba(255, 110, 20, 0.1), transparent 70%),
+    radial-gradient(ellipse 60% 48% at 46% 44%, rgba(200, 40, 20, 0.07), transparent 72%),
+    radial-gradient(ellipse 30% 22% at 60% 36%, rgba(255, 179, 64, 0.05), transparent 70%);
+  animation: breathe-nebula 9s ease-in-out infinite alternate;
+}
+
+@keyframes breathe-nebula {
+  from {
+    opacity: 0.75;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* Viñeta oscura en los bordes */
+.vignette {
+  background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+/* ---------- HUD del resumen del día ---------- */
+.summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  width: min(100%, 980px);
+  margin: 0 auto;
+  padding: 8px 8px 8px 20px;
+  border-radius: var(--pill);
+  background: rgba(20, 12, 8, 0.42);
+  border: 1px solid rgba(255, 170, 110, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 200, 150, 0.06);
+}
+
+.summaryHead {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
 .title {
-  font-size: 2rem;
-  margin: 0 0 0.25rem;
+  color: #fff3e6;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .date {
-  font-size: 1.2rem;
-  color: #4a5568;
-  margin: 0 0 1rem;
+  color: rgba(255, 236, 220, 0.6);
+  font-size: 0.74rem;
 }
 
-.cards {
+.date::first-letter {
+  text-transform: uppercase;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-self: center;
+  width: min(100%, 560px);
+}
+
+.stat {
   display: flex;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  margin-top: 1rem;
-}
-
-.card {
-  flex: 1 1 260px;
-  background: #ffffff;
-  border: 2px solid #cbd5e0;
-  border-radius: 16px;
-  padding: 1.5rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 2px 14px;
   text-align: center;
 }
 
-.cardTitle {
-  font-size: 1.4rem;
-  margin: 0 0 0.75rem;
+.stat + .stat {
+  border-left: 1px solid rgba(255, 170, 110, 0.14);
 }
 
-.value {
-  font-size: 3.5rem;
-  font-weight: 700;
-  margin: 0;
+.statLabel {
+  color: rgba(255, 236, 220, 0.6);
+  font-size: 0.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.statValue {
+  color: #fff3e6;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.warn {
+  color: #ffb340;
+  text-shadow: 0 0 12px rgba(255, 122, 26, 0.5);
+}
+
+.summaryAction {
+  justify-self: end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars,
+  .starsFar,
+  .nebula {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .summary {
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    padding: 12px 12px 12px 18px;
+    border-radius: 24px;
+  }
+
+  .stats {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    gap: 12px;
+  }
+
+  .summary {
+    padding: 10px 10px 10px 14px;
+    border-radius: 20px;
+  }
+
+  .stat {
+    padding: 2px 6px;
+  }
+
+  .statLabel {
+    font-size: 0.66rem;
+  }
+
+  .statValue {
+    font-size: 0.98rem;
+  }
 }

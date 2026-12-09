@@ -4,16 +4,16 @@
 
 **Created**: 2026-12-07
 
-**Status**: Borrador (pendiente de aprobación)
+**Status**: Aprobada el 2026-12-09
 
 **Input**: User description: "Permitir hacer la pregunta a Jarvis por voz y escuchar la respuesta, conservando la
 opción de escribir."
 
 **Responsables**: B · **Depende de**: 006 desplegada
 
-**Implementación**: ⬜ No iniciada. Opcional: no se hará antes de la entrega (2026-12-09).
+**Implementación**: 🟡 En curso (2026-12-09), solo en el frontend.
 
-Solo se implementa si las specs 001 a 006 están desplegadas al cierre del lunes 7 de diciembre; si no, queda cancelada.
+Excepción aprobada por el equipo el 2026-12-09: se implementa antes de desplegar 001 a 006 porque no cambia el backend ni el asistente, no agrega dependencias ni claves, y cabe en el tiempo de la entrega.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -106,9 +106,8 @@ normalmente.
 - **FR-003**: El texto transcrito MUST quedar visible y editable en el campo de la pregunta.
 - **FR-004**: La pregunta dictada MUST enviarse a Jarvis por el mismo camino que la escrita (mismo servicio, mismo
   límite de 1 a 300 caracteres, mismas consultas y misma presentación de «Herramienta: ...»).
-  [NEEDS CLARIFICATION: ¿se envía sola al terminar de hablar o la persona pulsa «Enviar»? Recomendación: que pulse
-  «Enviar», para poder revisar y corregir la transcripción y evitar preguntas mal entendidas que gastan cupo del
-  modelo.]
+  Decisión (2026-12-09): la pregunta dictada se envía sola al terminar de hablar; el texto queda visible en el chat como
+  si se hubiera escrito.
 - **FR-005**: El botón de micrófono MUST indicar visiblemente cuándo está escuchando y permitir detener la escucha.
 - **FR-006**: Si la pregunta se hizo por voz, la respuesta MUST leerse en voz alta en español con la síntesis de voz
   del navegador, además de mostrarse en pantalla; una nueva pregunta o pulsación del micrófono MUST detener la lectura.
@@ -118,6 +117,8 @@ normalmente.
 - **FR-009**: La voz MUST funcionar desde la URL pública de la aplicación en Chrome o Edge de escritorio.
 - **FR-010**: Esta spec MUST NOT cambiar el servicio del asistente ni el backend: todo ocurre en la pantalla del
   navegador, y la voz no se graba ni se guarda.
+  *Excepción aprobada (2026-12-09): se añade la ruta POST /voz al servicio del asistente para la voz de Gemini; el
+  backend no cambia y el audio no se guarda.*
 
 ### Key Entities
 
@@ -144,3 +145,28 @@ No aplica: la voz no crea ni guarda datos. La transcripción es solo el texto de
 - La presentación se hace en un equipo con micrófono y parlantes funcionando; se prueba el día anterior.
 - Si al cierre del lunes 7 de diciembre las specs 001 a 006 no están desplegadas, esta spec se cancela y la pantalla
   de Jarvis queda solo con texto.
+
+## Decisiones de implementación (2026-12-09)
+
+- Dictado con el reconocimiento de voz del navegador en es-CO; se envía solo al terminar de hablar.
+- Lectura con la síntesis de voz del navegador: voz en español grave y pausada (tono 0,82, velocidad 0,96), con
+  preferencia por voces masculinas del sistema.
+- Selector «Voz de Jarvis» con las voces en español del equipo; la elección se guarda solo como el nombre de la voz en
+  el navegador (no es un dato sensible).
+- No se imita la voz de ninguna persona real ni de ningún personaje: el estilo «mayordomo» se logra con tono y
+  velocidad.
+- Botones «Escuchar» por respuesta y «Silenciar» mientras habla; el orbe de la pantalla refleja escuchando, pensando y
+  hablando.
+- Archivos: frontend/src/hooks/useVoice.js y frontend/src/components/JarvisChat.jsx.
+- La lectura en voz alta usa Gemini TTS (modelo gemini-3.8-flash-tts, voz prebuilt «Charon», elegida por el
+  equipo) mediante la ruta POST /voz del agente (agent/app/tts.py), que devuelve el audio WAV sin guardarlo.
+- La clave GOOGLE_API_KEY queda solo en el servidor del agente; el navegador nunca la recibe.
+- Si la voz de Gemini falla o tarda (503 de POST /voz), el navegador usa su propia voz como respaldo.
+- Cambio (2026-12-09, tarde): Gemini TTS falló por ratos (peticiones colgadas en varios modelos). Por decisión del equipo,
+  la voz por defecto vuelve a ser la del navegador (voces de Microsoft en Windows/Edge) y «Charon · Gemini
+  (experimental)» queda como opción manual en el selector. Si Gemini no entrega audio en 6 s, se usa la voz del
+  navegador. Los montos se leen en pesos en palabras («ciento quince mil ochocientos pesos») con ambas voces.
+- Reversión (2026-12-09): por decisión del equipo se retiró por completo la voz de Gemini (rutas POST /voz y
+  /voz/stream, app/tts.py, sus pruebas y la dependencia google-genai explícita). La lectura usa solo la síntesis de voz
+  del navegador, como en el diseño original de esta spec; FR-010 vuelve a cumplirse sin excepción (el asistente no
+  cambia). Se conserva la lectura de montos en pesos en palabras.

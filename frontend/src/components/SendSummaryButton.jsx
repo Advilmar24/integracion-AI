@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { sendDailySummary } from '../api/client'
-import { ErrorBox, Notice } from './StatusMessage'
 import styles from './SendSummaryButton.module.css'
 
 export const SUMMARY_REQUESTED =
@@ -27,12 +26,33 @@ export default function SendSummaryButton() {
   }
 
   return (
-    <section className={styles.box}>
-      <button type="button" className={styles.button} onClick={handleClick} disabled={sending}>
-        {sending ? 'Enviando...' : 'Enviar resumen'}
+    <div className={styles.box}>
+      <button type="button" className={`${styles.button} ghost`} onClick={handleClick} disabled={sending}>
+        {sending ? (
+          <>
+            <span className="spinner" aria-hidden="true" />
+            Enviando...
+          </>
+        ) : (
+          <>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 5h18v14H3z" />
+              <path d="m3 6 9 7 9-7" />
+            </svg>
+            Enviar resumen
+          </>
+        )}
       </button>
-      {done && <Notice>{SUMMARY_REQUESTED}</Notice>}
-      {error && <ErrorBox message={error.message} />}
-    </section>
+      {done && (
+        <p className={styles.done} role="status">
+          {SUMMARY_REQUESTED}
+        </p>
+      )}
+      {error && (
+        <p className={styles.error} role="alert">
+          {error.message}
+        </p>
+      )}
+    </div>
   )
 }
